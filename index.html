@@ -173,7 +173,7 @@
     </section>
 
     <div class="stats">
-      <div class="stat"><strong>4</strong><span data-i18n="stApps">Apps Included</span></div>
+      <div class="stat"><strong>5</strong><span data-i18n="stApps">Apps Included</span></div>
       <div class="stat"><strong>0 MB</strong><span data-i18n="stNet">Internet Used</span></div>
       <div class="stat"><strong>8K / H.265</strong><span data-i18n="stCodec">Direct Playback</span></div>
       <div class="stat"><strong>OTA</strong><span data-i18n="stOta">LAN Auto-Updates</span></div>
@@ -239,8 +239,8 @@
 
   const APPS = [
     {
-      id: "host", icon: "🖥️", os: "Windows x64", version: "6.1.4", size: "1.0 MB",
-      file: "AK Share Host Setup 6.1.4.exe",
+      id: "host", icon: "🖥️", os: "Windows x64", version: "6.1.5", size: "1.0 MB",
+      file: "AK Share Host Setup 6.1.5.exe",
       name: "AK Share Host",
       desc_en: "All-in-one installer (includes BOTH latest Mobile & TV APKs built in for instant OTA Push!), live H.264+AAC 60fps, .ts transcoding, .srt subs & M3U/Xtream IPTV.",
       desc_ar: "مثبت شامل (بيضم داخله أحدث نسخ الموبايل والشاشة للـ OTA Push فورًا!) + بث صوت وصورة 60 فريم وتحويل .ts وترجمة .srt وIPTV داخلي.",
@@ -255,6 +255,15 @@
       desc_ar: "تطبيق الشاشات السمارت لتشغيل كل الصيغ (.ts) وملفات .srt وتحريك/زوم الشاشة مع حفظ الوضع وتقديم سريع 10 ثواني ولودر متحرك وتحديث OTA.",
       feats_en: ["Screen position (Up/Down/Left/Right) + Zoom memory", "Auto-plays .ts/.avi/.wmv + external .srt subs", "Fast arrow seek (default 10s, customizable)", "Animated loader, Resume & Grid/List/Big views"],
       feats_ar: ["تحريك الشاشة (فوق/تحت/يمين/شمال) + زوم مع حفظ الوضع", "تشغيل تلقائي لـ .ts/.avi/.wmv مع ترجمة .srt", "تقديم سريع بالأسهم (10 ثواني قابل للتعديل)", "لودر متحرك واستكمال المشاهدة و3 أوضاع عرض"]
+    },
+    {
+      id: "tizen", icon: "🟦", os: "Samsung TV", version: "6.1.2", size: "386 KB",
+      file: "AK Share Samsung TV 6.1.2.wgt",
+      name: "AK Share Samsung TV",
+      desc_en: "Tizen Web App (.wgt) for Samsung Smart TVs with remote keys (Back/Play/FF/RW), subtitles, live channel, or instant /tv browser mode.",
+      desc_ar: "نسخة شاشات سامسونج (Tizen .wgt) متوافقة مع ريموت سامسونج والترجمة والبث المباشر، أو تشتغل فورًا من متصفح الشاشة عبر رابط /tv.",
+      feats_en: ["Ready .wgt package for Samsung Developer Mode", "Samsung remote keys (10009 Back & media buttons)", "Includes instant no-install /tv browser mode", "Step-by-step Arabic install guide included"],
+      feats_ar: ["ملف .wgt جاهز للتثبيت عبر Developer Mode", "دعم أزرار ريموت سامسونج بالكامل", "تعمل فورًا بدون تسطيب عبر رابط /tv", "مرفق دليل خطوات التثبيت بالعربي"]
     },
     {
       id: "mobile", icon: "📱", os: "Android", version: "6.0.1", size: "457 KB",
@@ -341,7 +350,7 @@
 
   function renderApps() {
     const t = I18N[lang];
-    const shareIds = ['host', 'tv', 'mobile'];
+    const shareIds = ['host', 'tv', 'tizen', 'mobile'];
     const deskIds = ['media'];
     document.getElementById('shareGrid').innerHTML = shareIds.map(id => APPS.find(a => a.id === id)).filter(Boolean).map(a => cardHtml(a, t)).join('');
     document.getElementById('deskGrid').innerHTML = deskIds.map(id => APPS.find(a => a.id === id)).filter(Boolean).map(a => cardHtml(a, t)).join('');
