@@ -226,10 +226,7 @@
   const RELEASE_TAG = "latest";
 
   function dlUrl(fileName) {
-    if (GITHUB_REPO) {
-      return `https://github.com/${GITHUB_REPO}/releases/${RELEASE_TAG}/download/${encodeURIComponent(fileName)}`;
-    }
-    return `../Releases/${encodeURIComponent(fileName)}`;
+    return `./downloads/${encodeURIComponent(fileName)}`;
   }
 
   const APPS = [
