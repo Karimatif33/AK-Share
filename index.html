@@ -173,7 +173,7 @@
     </section>
 
     <div class="stats">
-      <div class="stat"><strong>5</strong><span data-i18n="stApps">Apps Included</span></div>
+      <div class="stat"><strong>4</strong><span data-i18n="stApps">Apps Included</span></div>
       <div class="stat"><strong>0 MB</strong><span data-i18n="stNet">Internet Used</span></div>
       <div class="stat"><strong>8K / H.265</strong><span data-i18n="stCodec">Direct Playback</span></div>
       <div class="stat"><strong>OTA</strong><span data-i18n="stOta">LAN Auto-Updates</span></div>
@@ -265,15 +265,6 @@
       feats_ar: ["تقديم بالسحب والدبل كليك مع صوت الجهاز", "خطوط ترجمة عربية ومؤقت نوم", "تحديد متعدد ونسخ بدون حذف أو تعديل", "إرسال نوع الواي فاي وتحديث OTA"]
     },
     {
-      id: "capture", icon: "🎮", os: "Windows x64", version: "10.3.0", size: "80.5 MB",
-      file: "AK Capture Setup 10.3.0.exe",
-      name: "AK Capture",
-      desc_en: "Dedicated USB Capture Card studio (MS2109/HDMI) with low-latency audio routing, recording formats, PS5 LAN & local browser broadcast.",
-      desc_ar: "برنامج مخصص لكروت الـ USB Capture مع توجيه صوت سريع وخيارات تسجيل وبث محلي على الـ LAN.",
-      feats_en: ["Multi-card switcher with Active indicators", "Dedicated low-latency audio pairing", "Custom recording format, resolution & audio", "Local LAN broadcast with QR code"],
-      feats_ar: ["دعم أكتر من كارت مع تمييز الكارت النشط", "ربط صوت مخصص بدون تأخير", "إعدادات تسجيل مرنة (صيغة ودقة وصوت)", "بث محلي مع كود QR"]
-    },
-    {
       id: "media", icon: "🎬", os: "Windows x64", version: "10.0.0", size: "34.9 MB",
       file: "AK Media Native Setup 10.0.0.exe",
       name: "AK Media Native",
@@ -295,8 +286,8 @@
       stApps: "Apps Included", stNet: "Internet Used", stCodec: "Direct Playback", stOta: "LAN Auto-Updates",
       grpShareTitle: "AK Share — Local Streaming Suite",
       grpShareSub: "Stream movies, photos, live channels & IPTV across PC, Smart TV, and phone.",
-      grpDeskTitle: "Desktop Capture & Media Players",
-      grpDeskSub: "Dedicated Windows tools for USB capture cards and 8K/H.265 playback.",
+      grpDeskTitle: "Desktop Media Player",
+      grpDeskSub: "Dedicated Windows suite for 8K/H.265 video and audio playback.",
       howTitle: "How to Set Up AK Share in 3 Steps",
       s1t: "Install AK Share Host", s1d: "Run the Windows installer on your PC, add your movie/photo folders, and keep it running in the System Tray.",
       s2t: "Install Phone or TV App", s2d: "Install the APK once on your Android phone or Smart TV. It auto-discovers your PC on Wi-Fi with zero typing.",
@@ -314,8 +305,8 @@
       stApps: "تطبيقات متكاملة", stNet: "استهلاك إنترنت", stCodec: "تشغيل مباشر", stOta: "تحديث هوائي LAN",
       grpShareTitle: "حزمة AK Share — البث والمشاركة المحلية",
       grpShareSub: "بث الأفلام والصور والقنوات المباشرة والـ IPTV بين الكمبيوتر والتلفزيون والموبايل.",
-      grpDeskTitle: "برامج الكابتشر وتشغيل الميديا للكمبيوتر",
-      grpDeskSub: "أدوات ويندوز منفصلة لكروت الالتقاط وتشغيل الفيديو حتى 8K.",
+      grpDeskTitle: "مشغل الميديا للكمبيوتر",
+      grpDeskSub: "أداة ويندوز مخصصة لتشغيل الفيديو والصوت بجودة تصل إلى 8K.",
       howTitle: "تشغيل AK Share في 3 خطوات",
       s1t: "ثبّت AK Share Host", s1d: "شغّل ملف التثبيت على الكمبيوتر، ضيف فولدرات الأفلام والصور، وسيبه شغال جنب الساعة.",
       s2t: "ثبّت تطبيق الموبايل أو الشاشة", s2d: "ثبّت الـ APK مرة واحدة فقط، والتطبيق بيلقط الكمبيوتر تلقائيًا على الواي فاي.",
@@ -350,7 +341,7 @@
   function renderApps() {
     const t = I18N[lang];
     const shareIds = ['host', 'tv', 'mobile'];
-    const deskIds = ['capture', 'media'];
+    const deskIds = ['media'];
     document.getElementById('shareGrid').innerHTML = shareIds.map(id => APPS.find(a => a.id === id)).filter(Boolean).map(a => cardHtml(a, t)).join('');
     document.getElementById('deskGrid').innerHTML = deskIds.map(id => APPS.find(a => a.id === id)).filter(Boolean).map(a => cardHtml(a, t)).join('');
   }
