@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AK Suite — Downloads | Karim Atif</title>
+<link rel="icon" type="image/png" href="logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Inter:wght@400;600;700;800&display=swap" />
+<style>
+  :root {
+    --bg: #050912;
+    --panel: rgba(13, 21, 37, 0.86);
+    --border: rgba(148, 163, 184, 0.16);
+    --accent: #06B6D4;
+    --accent-l: #22D3EE;
+    --indigo: #6366F1;
+    --green: #10B981;
+    --text: #F1F5F9;
+    --muted: #94A3B8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', 'Cairo', system-ui, -apple-system, sans-serif;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(6,182,212,0.18), transparent 38%),
+      radial-gradient(circle at 88% 12%, rgba(99,102,241,0.18), transparent 36%),
+      radial-gradient(circle at 50% 90%, rgba(16,185,129,0.08), transparent 40%),
+      var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.55;
+  }
+  body.rtl { font-family: 'Cairo', 'Inter', system-ui, sans-serif; }
+
+  .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+
+  nav {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(5, 9, 18, 0.84); backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+  .brand img { width: 40px; height: 40px; border-radius: 11px; border: 1px solid rgba(34,211,238,0.45); }
+  .brand strong { font-size: 17px; font-weight: 800; display: block; line-height: 1.1; }
+  .brand span { font-size: 11.5px; color: var(--muted); }
+  .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 9px 16px; border-radius: 11px; font-size: 13px; font-weight: 700;
+    text-decoration: none; cursor: pointer; border: 1px solid var(--border);
+    background: rgba(20, 31, 52, 0.85); color: var(--text); transition: 0.16s ease;
+  }
+  .btn:hover { transform: translateY(-1px); border-color: rgba(34,211,238,0.5); }
+  .btn-primary {
+    background: linear-gradient(135deg, #06B6D4, #6366F1); border: none; color: #fff;
+    box-shadow: 0 8px 24px rgba(6,182,212,0.28);
+  }
+  .btn-primary:hover { box-shadow: 0 12px 30px rgba(6,182,212,0.42); }
+  .btn-sm { padding: 7px 13px; font-size: 12px; border-radius: 9px; }
+
+  .hero { text-align: center; padding: 68px 0 44px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.38); color: #34d399;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-size: clamp(32px, 5vw, 54px); font-weight: 800; line-height: 1.12;
+    letter-spacing: -0.02em; margin-bottom: 16px;
+  }
+  .grad {
+    background: linear-gradient(135deg, #22D3EE 10%, #818CF8 90%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero p { max-width: 680px; margin: 0 auto 28px; color: var(--muted); font-size: 16.5px; }
+  .hero-btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+
+  .stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+    margin: 18px auto 46px; max-width: 860px;
+  }
+  .stat {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+    padding: 16px 12px; text-align: center;
+  }
+  .stat strong { display: block; font-size: 22px; font-weight: 800; color: var(--accent-l); }
+  .stat span { font-size: 12px; color: var(--muted); }
+
+  .sec-head { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 10px 0 18px; flex-wrap: wrap; }
+  .sec-head h2 { font-size: 24px; font-weight: 800; }
+  .sec-head p { color: var(--muted); font-size: 13.5px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; margin-bottom: 46px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 18px;
+    padding: 22px; display: flex; flex-direction: column; gap: 14px;
+    backdrop-filter: blur(14px); transition: 0.18s ease;
+  }
+  .card:hover { border-color: rgba(34,211,238,0.45); transform: translateY(-2px); }
+  .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .app-icon {
+    width: 48px; height: 48px; border-radius: 13px; display: grid; place-items: center;
+    font-size: 24px; background: rgba(6,182,212,0.14); border: 1px solid rgba(34,211,238,0.35); flex-shrink: 0;
+  }
+  .badges { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .badge {
+    font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+    background: rgba(34,211,238,0.15); color: var(--accent-l); border: 1px solid rgba(34,211,238,0.28);
+  }
+  .badge-os { background: rgba(99,102,241,0.15); color: #a5b4fc; border-color: rgba(99,102,241,0.3); }
+  .card h3 { font-size: 18px; font-weight: 800; }
+  .card p { font-size: 13px; color: var(--muted); flex: 1; }
+  .feats { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: #cbd5e1; }
+  .feats li::before { content: "✓ "; color: var(--green); font-weight: 800; }
+  .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .meta { font-size: 11.5px; color: var(--muted); }
+
+  .info-box {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 18px;
+    padding: 24px; margin-bottom: 48px;
+  }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
+  .step { background: rgba(5,9,18,0.65); border: 1px solid var(--border); border-radius: 13px; padding: 15px; }
+  .step-num { color: var(--accent-l); font-size: 12px; font-weight: 800; margin-bottom: 4px; }
+  .step h4 { font-size: 14.5px; margin-bottom: 4px; }
+  .step p { font-size: 12.5px; color: var(--muted); }
+
+  footer {
+    border-top: 1px solid var(--border); padding: 26px 0 34px; text-align: center;
+    color: var(--muted); font-size: 13px;
+  }
+  footer b { color: var(--text); }
+
+  @media (max-width: 760px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .steps { grid-template-columns: 1fr; }
+    .hero { padding: 48px 0 32px; }
+  }
+</style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a class="brand" href="#">
+        <img src="logo.png" alt="AK Suite" />
+        <div>
+          <strong>AK Suite</strong>
+          <span data-i18n="brandSub">Local LAN Media &amp; Capture Tools</span>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <button class="btn btn-sm" id="langBtn" onclick="toggleLang()">العربية</button>
+        <a class="btn btn-primary btn-sm" href="#downloads" data-i18n="navDl">Downloads</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <div class="pill" data-i18n="pill">● 100% Local LAN · Zero Internet Data</div>
+      <h1 data-i18n-html="heroTitle">Your Home Media, <span class="grad">Capture &amp; IPTV</span> Suite</h1>
+      <p data-i18n="heroSub">Stream movies, photos, subtitles, and live PC channels across Windows, Android phones, Smart TVs, and IPTV receivers — fast, private, and free on your local network.</p>
+      <div class="hero-btns">
+        <a class="btn btn-primary" href="#downloads" data-i18n="ctaDl">⬇ Browse All Downloads</a>
+        <a class="btn" id="ghRepoBtn" href="#" target="_blank" rel="noopener">GitHub Releases</a>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="stat"><strong>5</strong><span data-i18n="stApps">Apps Included</span></div>
+      <div class="stat"><strong>0 MB</strong><span data-i18n="stNet">Internet Used</span></div>
+      <div class="stat"><strong>8K / H.265</strong><span data-i18n="stCodec">Direct Playback</span></div>
+      <div class="stat"><strong>OTA</strong><span data-i18n="stOta">LAN Auto-Updates</span></div>
+    </div>
+
+    <section id="downloads">
+      <div class="sec-head">
+        <div>
+          <h2 data-i18n="dlTitle">All Releases</h2>
+          <p data-i18n="dlSub">Always download the latest signed installers and APKs from GitHub Releases.</p>
+        </div>
+      </div>
+      <div class="grid" id="appsGrid"></div>
+    </section>
+
+    <section class="info-box">
+      <h2 data-i18n="howTitle">How to Set Up AK Share in 3 Steps</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">STEP 01</div>
+          <h4 data-i18n="s1t">Install AK Share Host</h4>
+          <p data-i18n="s1d">Run the Windows installer on your PC, add your movie/photo folders, and keep it running in the System Tray.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">STEP 02</div>
+          <h4 data-i18n="s2t">Install Phone or TV App</h4>
+          <p data-i18n="s2d">Install the APK once on your Android phone or Smart TV. It auto-discovers your PC on Wi-Fi with zero typing.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">STEP 03</div>
+          <h4 data-i18n="s3t">Approve &amp; Stream</h4>
+          <p data-i18n="s3d">Click Approve/Trust once on your PC. Future app updates arrive straight over LAN with Push OTA.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><b>AK Suite</b> — Developed by <b>Karim Atif</b> &copy; 2026</p>
+      <p style="margin-top:4px;font-size:12px;" data-i18n="footNote">Built for local networks · Read-Only file sharing by design.</p>
+    </div>
+  </footer>
+
+<script>
+  // === CONNECT TO YOUR GITHUB REPO HERE ===
+  // When you send your repo URL, we set GITHUB_REPO = "username/repo-name"
+  const GITHUB_REPO = "Karimatif33/AK-Share";
+  const RELEASE_TAG = "latest";
+
+  function dlUrl(fileName) {
+    if (GITHUB_REPO) {
+      return `https://github.com/${GITHUB_REPO}/releases/${RELEASE_TAG}/download/${encodeURIComponent(fileName)}`;
+    }
+    return `../Releases/${encodeURIComponent(fileName)}`;
+  }
+
+  const APPS = [
+    {
+      id: "host", icon: "🖥️", os: "Windows x64", version: "5.2.1", size: "868 KB",
+      file: "AK Share Host Setup 5.2.1.exe",
+      name: "AK Share Host",
+      desc_en: "Production LAN media server with System Tray, bandwidth monitor, Live Monitor, OTA push updates, and internal M3U/Xtream IPTV.",
+      desc_ar: "سيرفر الشبكة المحلية للكمبيوتر مع أيقونة Tray ومراقبة السرعة والبث المباشر وتحديثات OTA وسيرفر IPTV داخلي (M3U / Xtream).",
+      feats_en: ["Real-time Mbps & Ethernet/5G/2.4G monitor", "Multi-channel live PC broadcast (H.264 TS)", "Built-in M3U & Xtream Codes IPTV", "Embedded MKV subtitle extraction"],
+      feats_ar: ["مراقبة السرعة الحية ونطاق الشبكة", "بث متعدد القنوات بصيغة H.264 TS", "سيرفر M3U و Xtream Codes داخلي", "استخراج الترجمات المدمجة من MKV"]
+    },
+    {
+      id: "tv", icon: "📺", os: "Android TV", version: "5.1.1", size: "461 KB",
+      file: "AK Share TV 5.1.1.apk",
+      name: "AK Share TV",
+      desc_en: "Full D-pad Smart TV player with fast coalesced seeking, custom seek step, animated loader, Continue Watching, and LAN OTA updates.",
+      desc_ar: "تطبيق الشاشات السمارت بالريموت مع تقديم سريع قابل للتخصيص ولودر متحرك واستكمال المشاهدة وتحديث هوائي عبر الـ LAN.",
+      feats_en: ["Fast arrow seek (default 10s, customizable)", "Animated buffering & loading overlay", "Resume playback, Recent & Grid/List/Big views", "LAN OTA update + Save APK option"],
+      feats_ar: ["تقديم سريع بالأسهم (10 ثواني قابل للتعديل)", "لودر تحميل متحرك أنيق", "استكمال المشاهدة وقائمة Recent و3 أوضاع عرض", "تحديث OTA + خيار Save APK"]
+    },
+    {
+      id: "mobile", icon: "📱", os: "Android", version: "5.0.0", size: "453 KB",
+      file: "AK Share 5.0.0.apk",
+      name: "AK Share Mobile",
+      desc_en: "Nexo-styled mobile player with gestures, system volume sync, pinch zoom, Sleep Timer, Arabic fonts, PDF/TXT/image viewers, and OTA.",
+      desc_ar: "تطبيق الموبايل بتصميم حديث مع إيماءات وربط صوت الجهاز وزوم ومؤقت نوم وخطوط عربية وعارض PDF/TXT/صور وتحديث هوائي.",
+      feats_en: ["Double-tap & swipe seek with system volume", "Cairo/Tajawal subtitle styles & Sleep Timer", "Multi-select copy (Read-Only LAN)", "Wi-Fi band telemetry & OTA updates"],
+      feats_ar: ["تقديم بالسحب والدبل كليك مع صوت الجهاز", "خطوط ترجمة عربية ومؤقت نوم", "تحديد متعدد ونسخ بدون حذف أو تعديل", "إرسال نوع الواي فاي وتحديث OTA"]
+    },
+    {
+      id: "capture", icon: "🎮", os: "Windows x64", version: "10.3.0", size: "80.5 MB",
+      file: "AK Capture Setup 10.3.0.exe",
+      name: "AK Capture",
+      desc_en: "Dedicated USB Capture Card studio (MS2109/HDMI) with low-latency audio routing, recording formats, PS5 LAN & local browser broadcast.",
+      desc_ar: "برنامج مخصص لكروت الـ USB Capture مع توجيه صوت سريع وخيارات تسجيل وبث محلي على الـ LAN.",
+      feats_en: ["Multi-card switcher with Active indicators", "Dedicated low-latency audio pairing", "Custom recording format, resolution & audio", "Local LAN broadcast with QR code"],
+      feats_ar: ["دعم أكتر من كارت مع تمييز الكارت النشط", "ربط صوت مخصص بدون تأخير", "إعدادات تسجيل مرنة (صيغة ودقة وصوت)", "بث محلي مع كود QR"]
+    },
+    {
+      id: "media", icon: "🎬", os: "Windows x64", version: "10.0.0", size: "34.9 MB",
+      file: "AK Media Native Setup 10.0.0.exe",
+      name: "AK Media Native",
+      desc_en: "Native C# + libmpv suite with separate AK Video (8K/H.265) and AK Audio players, instant seeking, playlists, and resume memory.",
+      desc_ar: "حزمة مشغلات أصلية بمحرك libmpv تشمل AK Video (8K/H.265) وAK Audio منفصلين مع تقديم فوري وبلاي ليست وحفظ الموضع.",
+      feats_en: ["Hardware-accelerated 8K & H.265 playback", "Separate AK Video & AK Audio apps", "Instant seeking & embedded subtitle picker", "Smart playlists & per-file resume memory"],
+      feats_ar: ["تشغيل سلس حتى 8K و H.265 بكارت الشاشة", "تطبيقين منفصلين: AK Video و AK Audio", "تقديم فوري واختيار الترجمات المدمجة", "قوائم تشغيل وحفظ آخر موضع"]
+    }
+  ];
+
+  const I18N = {
+    en: {
+      brandSub: "Local LAN Media & Capture Tools",
+      navDl: "Downloads",
+      pill: "● 100% Local LAN · Zero Internet Data",
+      heroTitle: 'Your Home Media, <span class="grad">Capture &amp; IPTV</span> Suite',
+      heroSub: "Stream movies, photos, subtitles, and live PC channels across Windows, Android phones, Smart TVs, and IPTV receivers — fast, private, and free on your local network.",
+      ctaDl: "⬇ Browse All Downloads",
+      stApps: "Apps Included", stNet: "Internet Used", stCodec: "Direct Playback", stOta: "LAN Auto-Updates",
+      dlTitle: "All Releases", dlSub: "Always download the latest signed installers and APKs.",
+      howTitle: "How to Set Up AK Share in 3 Steps",
+      s1t: "Install AK Share Host", s1d: "Run the Windows installer on your PC, add your movie/photo folders, and keep it running in the System Tray.",
+      s2t: "Install Phone or TV App", s2d: "Install the APK once on your Android phone or Smart TV. It auto-discovers your PC on Wi-Fi with zero typing.",
+      s3t: "Approve & Stream", s3d: "Click Approve/Trust once on your PC. Future app updates arrive straight over LAN with Push OTA.",
+      footNote: "Built for local networks · Read-Only file sharing by design.",
+      dlBtn: "⬇ Download", langLabel: "العربية"
+    },
+    ar: {
+      brandSub: "حزمة البث والميديا والتقاط الفيديو المحلية",
+      navDl: "التحميلات",
+      pill: "● شبكة محلية 100% · صفر استهلاك نت",
+      heroTitle: 'منظومة <span class="grad">الميديا والبث والـ IPTV</span> المنزلية',
+      heroSub: "شغّل الأفلام والصور والترجمات والقنوات المباشرة بين الكمبيوتر والموبايل والشاشة السمارت والريسيفر بسرعة وأمان على نفس الشبكة.",
+      ctaDl: "⬇ تصفح كل التحميلات",
+      stApps: "تطبيقات متكاملة", stNet: "استهلاك إنترنت", stCodec: "تشغيل مباشر", stOta: "تحديث هوائي LAN",
+      dlTitle: "جميع الإصدارات", dlSub: "حمّل دائمًا أحدث النسخ الموقّعة للكمبيوتر والموبايل والشاشات.",
+      howTitle: "تشغيل AK Share في 3 خطوات",
+      s1t: "ثبّت AK Share Host", s1d: "شغّل ملف التثبيت على الكمبيوتر، ضيف فولدرات الأفلام والصور، وسيبه شغال جنب الساعة.",
+      s2t: "ثبّت تطبيق الموبايل أو الشاشة", s2d: "ثبّت الـ APK مرة واحدة فقط، والتطبيق بيلقط الكمبيوتر تلقائيًا على الواي فاي.",
+      s3t: "وافق وابدأ المشاهدة", s3d: "اضغط Approve / Trust مرة واحدة، وأي تحديث بعد كده هيتبعت لك مباشرة عبر الـ LAN.",
+      footNote: "مصمم للشبكات المحلية · مشاركة ملفات للقراءة فقط.",
+      dlBtn: "⬇ تحميل", langLabel: "English"
+    }
+  };
+
+  let lang = 'en';
+
+  function renderApps() {
+    const t = I18N[lang];
+    document.getElementById('appsGrid').innerHTML = APPS.map(a => `
+      <article class="card">
+        <div class="card-top">
+          <div class="app-icon">${a.icon}</div>
+          <div class="badges">
+            <span class="badge">v${a.version}</span>
+            <span class="badge badge-os">${a.os}</span>
+          </div>
+        </div>
+        <h3>${a.name}</h3>
+        <p>${lang === 'ar' ? a.desc_ar : a.desc_en}</p>
+        <ul class="feats">${(lang === 'ar' ? a.feats_ar : a.feats_en).map(f => `<li>${f}</li>`).join('')}</ul>
+        <div class="card-foot">
+          <span class="meta">${a.size}</span>
+          <a class="btn btn-primary btn-sm" href="${dlUrl(a.file)}" download>${t.dlBtn}</a>
+        </div>
+      </article>`).join('');
+  }
+
+  function applyLang() {
+    const t = I18N[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.body.classList.toggle('rtl', lang === 'ar');
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      if (t[k]) el.textContent = t[k];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      const k = el.getAttribute('data-i18n-html');
+      if (t[k]) el.innerHTML = t[k];
+    });
+    document.getElementById('langBtn').textContent = t.langLabel;
+    renderApps();
+  }
+
+  function toggleLang() {
+    lang = lang === 'en' ? 'ar' : 'en';
+    applyLang();
+  }
+
+  const ghBtn = document.getElementById('ghRepoBtn');
+  if (GITHUB_REPO) ghBtn.href = `https://github.com/${GITHUB_REPO}/releases`;
+  else ghBtn.style.display = 'none';
+
+  applyLang();
+</script>
+</body>
+</html>
