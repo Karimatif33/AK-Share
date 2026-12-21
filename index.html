@@ -3,20 +3,22 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AK Suite — Downloads &amp; Setup Guides | Karim Atif</title>
-<link rel="icon" type="image/png" href="logo.png" />
+<title>AK Share Suite — Official Documentation &amp; Downloads</title>
+<link rel="icon" type="image/png" href="./icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Inter:wght@400;600;700;800&display=swap" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 <style>
   :root {
     --bg: #050912;
-    --panel: rgba(13, 21, 37, 0.88);
-    --panel-solid: #0d1525;
-    --border: rgba(148, 163, 184, 0.16);
-    --accent: #06B6D4;
-    --accent-l: #22D3EE;
+    --bg-2: #080F1E;
+    --card: #0D1526;
+    --card-2: #111C33;
+    --border: rgba(56, 78, 118, 0.55);
+    --cyan: #22D3EE;
+    --cyan-d: #06B6D4;
     --indigo: #6366F1;
-    --green: #10B981;
+    --emerald: #10B981;
     --amber: #F59E0B;
     --text: #F1F5F9;
     --muted: #94A3B8;
@@ -24,606 +26,641 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body {
-    font-family: 'Inter', 'Cairo', system-ui, -apple-system, sans-serif;
     background:
-      radial-gradient(circle at 12% 8%, rgba(6,182,212,0.18), transparent 38%),
-      radial-gradient(circle at 88% 12%, rgba(99,102,241,0.18), transparent 36%),
-      radial-gradient(circle at 50% 90%, rgba(16,185,129,0.08), transparent 40%),
+      radial-gradient(circle at 12% 0%, rgba(6,182,212,0.14), transparent 36%),
+      radial-gradient(circle at 88% 8%, rgba(99,102,241,0.16), transparent 38%),
       var(--bg);
     color: var(--text);
-    min-height: 100vh;
-    line-height: 1.55;
+    font-family: 'Inter', 'Cairo', system-ui, sans-serif;
+    line-height: 1.6;
     overflow-x: hidden;
   }
-  body.rtl { font-family: 'Cairo', 'Inter', system-ui, sans-serif; }
-  img, svg { max-width: 100%; height: auto; display: block; }
+  html[dir="rtl"] body { font-family: 'Cairo', 'Inter', system-ui, sans-serif; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
 
-  .container { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 20px; }
-
+  /* Nav */
   nav {
-    position: sticky; top: 0; z-index: 50;
-    background: rgba(5, 9, 18, 0.86); backdrop-filter: blur(16px);
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(5,9,18,0.86); backdrop-filter: blur(18px);
     border-bottom: 1px solid var(--border);
   }
-  .nav-inner {
-    min-height: 66px; display: flex; align-items: center; justify-content: space-between;
-    gap: 12px; padding: 8px 0; flex-wrap: wrap;
+  .nav-in {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 14px; padding: 12px 0; flex-wrap: wrap;
   }
-  .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: inherit; min-width: 0; }
-  .brand img { width: 38px; height: 38px; border-radius: 10px; border: 1px solid rgba(34,211,238,0.45); flex-shrink: 0; }
-  .brand strong { font-size: 16.5px; font-weight: 800; display: block; line-height: 1.1; }
-  .brand span { font-size: 11px; color: var(--muted); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 11px; }
+  .brand img {
+    width: 40px; height: 40px; border-radius: 11px; object-fit: cover;
+    border: 1px solid rgba(34,211,238,0.45); box-shadow: 0 4px 18px rgba(6,182,212,0.3);
+  }
+  .brand-name { font-size: 17px; font-weight: 800; letter-spacing: -0.2px; }
+  .brand-sub { font-size: 11px; color: var(--cyan); font-weight: 600; }
+  .nav-links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .nav-links a { font-size: 13.5px; font-weight: 600; color: var(--muted); transition: color .15s; }
+  .nav-links a:hover { color: var(--cyan); }
+  .lang-btn {
+    border: 1px solid rgba(34,211,238,0.45); background: rgba(6,182,212,0.12);
+    color: var(--cyan); padding: 7px 14px; border-radius: 999px;
+    font-size: 12.5px; font-weight: 800; cursor: pointer; font-family: inherit;
+  }
 
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-    padding: 9px 15px; border-radius: 10px; font-size: 13px; font-weight: 700;
-    text-decoration: none; cursor: pointer; border: 1px solid var(--border);
-    background: rgba(20, 31, 52, 0.88); color: var(--text); transition: 0.16s ease;
-    white-space: nowrap;
-  }
-  .btn:hover { transform: translateY(-1px); border-color: rgba(34,211,238,0.5); }
-  .btn-primary {
-    background: linear-gradient(135deg, #06B6D4, #6366F1); border: none; color: #fff;
-    box-shadow: 0 8px 24px rgba(6,182,212,0.28);
-  }
-  .btn-primary:hover { box-shadow: 0 12px 30px rgba(6,182,212,0.42); }
-  .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 9px; }
-
-  .hero { text-align: center; padding: 56px 0 36px; }
-  .pill {
+  /* Hero */
+  .hero { padding: 54px 0 36px; text-align: center; }
+  .hero-badge {
     display: inline-flex; align-items: center; gap: 8px;
-    padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
-    background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.38); color: #34d399;
-    margin-bottom: 16px;
+    padding: 6px 15px; border-radius: 999px;
+    background: rgba(6,182,212,0.12); border: 1px solid rgba(34,211,238,0.38);
+    color: var(--cyan); font-size: 12.5px; font-weight: 700; margin-bottom: 18px;
   }
   .hero h1 {
-    font-size: clamp(28px, 5vw, 52px); font-weight: 800; line-height: 1.15;
-    letter-spacing: -0.02em; margin-bottom: 14px;
+    font-size: clamp(30px, 5vw, 52px); font-weight: 900; line-height: 1.15;
+    max-width: 860px; margin: 0 auto 14px;
+    background: linear-gradient(120deg, #FFFFFF 20%, #22D3EE 60%, #818CF8 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
   }
-  .grad {
-    background: linear-gradient(135deg, #22D3EE 10%, #818CF8 90%);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  .hero p { font-size: clamp(15px, 2vw, 18px); color: var(--muted); max-width: 720px; margin: 0 auto 26px; }
+  .hero-cta { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 22px; border-radius: 13px; font-size: 14px; font-weight: 800;
+    cursor: pointer; border: 1px solid var(--border); background: var(--card); color: var(--text);
+    transition: transform .14s, border-color .14s;
   }
-  .hero p { max-width: 680px; margin: 0 auto 24px; color: var(--muted); font-size: clamp(14px, 2vw, 16.5px); }
-  .hero-btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+  .btn:hover { transform: translateY(-2px); border-color: var(--cyan); }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--cyan-d), var(--indigo));
+    border: none; color: #fff; box-shadow: 0 10px 28px rgba(6,182,212,0.28);
+  }
+  .hero-img-wrap {
+    border-radius: 24px; overflow: hidden; border: 1px solid rgba(34,211,238,0.3);
+    box-shadow: 0 28px 70px rgba(0,0,0,0.65), 0 0 60px rgba(6,182,212,0.14);
+    background: var(--bg-2);
+  }
+  .hero-img-wrap img { width: 100%; display: block; object-fit: cover; }
 
-  .stats {
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
-    margin: 12px auto 44px; max-width: 860px;
+  /* Sections */
+  section { padding: 54px 0; }
+  .sec-head { text-align: center; max-width: 720px; margin: 0 auto 32px; }
+  .sec-kicker {
+    font-size: 12px; font-weight: 800; color: var(--cyan);
+    text-transform: uppercase; letter-spacing: 1.4px; margin-bottom: 8px;
   }
-  .stat {
-    background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
-    padding: 15px 10px; text-align: center;
-  }
-  .stat strong { display: block; font-size: clamp(17px, 2.5vw, 22px); font-weight: 800; color: var(--accent-l); }
-  .stat span { font-size: 11.5px; color: var(--muted); }
+  .sec-head h2 { font-size: clamp(24px, 3.4vw, 36px); font-weight: 800; margin-bottom: 8px; }
+  .sec-head p { color: var(--muted); font-size: 15px; }
 
-  .sec-head { display: flex; align-items: end; justify-content: space-between; gap: 10px; margin: 8px 0 16px; flex-wrap: wrap; }
-  .sec-head h2 { font-size: clamp(20px, 3vw, 24px); font-weight: 800; }
-  .sec-head p { color: var(--muted); font-size: 13.5px; }
+  /* Feature cards */
+  .feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+  .feat-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+    padding: 22px; display: flex; flex-direction: column; gap: 12px;
+  }
+  .feat-card .ic-box {
+    width: 48px; height: 48px; border-radius: 14px;
+    background: linear-gradient(135deg, rgba(6,182,212,0.2), rgba(99,102,241,0.2));
+    border: 1px solid rgba(34,211,238,0.35);
+    display: grid; place-items: center; font-size: 24px;
+  }
+  .feat-card h3 { font-size: 18px; font-weight: 800; }
+  .feat-card p { font-size: 13.5px; color: var(--muted); }
+  .feat-list { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #CBD5E1; }
+  .feat-list li::before { content: "✓ "; color: var(--cyan); font-weight: 900; }
 
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin-bottom: 42px; }
-  .card {
-    background: var(--panel); border: 1px solid var(--border); border-radius: 18px;
-    padding: 20px; display: flex; flex-direction: column; gap: 12px;
-    backdrop-filter: blur(14px); transition: 0.18s ease; min-width: 0;
+  /* Visual Spotlight Rows */
+  .spot {
+    display: grid; grid-template-columns: 1.05fr 1fr; gap: 26px; align-items: center;
+    background: var(--card); border: 1px solid var(--border); border-radius: 24px;
+    padding: 26px; margin-bottom: 20px;
   }
-  .card:hover { border-color: rgba(34,211,238,0.45); transform: translateY(-2px); }
-  .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-  .app-icon {
-    width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center;
-    font-size: 22px; background: rgba(6,182,212,0.14); border: 1px solid rgba(34,211,238,0.35); flex-shrink: 0;
+  .spot.rev { grid-template-columns: 1fr 1.05fr; }
+  .spot-visual {
+    border-radius: 16px; overflow: hidden; border: 1px solid rgba(34,211,238,0.25);
+    background: var(--bg);
   }
-  .badges { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
-  .badge {
-    font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
-    background: rgba(34,211,238,0.15); color: var(--accent-l); border: 1px solid rgba(34,211,238,0.28);
+  .spot-visual img, .spot-visual svg { width: 100%; display: block; }
+  .spot-text h3 { font-size: 24px; font-weight: 800; margin-bottom: 10px; }
+  .spot-text p { color: var(--muted); font-size: 14.5px; margin-bottom: 14px; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 7px; }
+  .tag {
+    padding: 5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+    background: rgba(6,182,212,0.12); border: 1px solid rgba(34,211,238,0.32); color: var(--cyan);
   }
-  .badge-os { background: rgba(99,102,241,0.15); color: #a5b4fc; border-color: rgba(99,102,241,0.3); }
-  .card h3 { font-size: 17.5px; font-weight: 800; }
-  .card p { font-size: 13px; color: var(--muted); flex: 1; }
-  .feats { list-style: none; display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; color: #cbd5e1; }
-  .feats li::before { content: "✓ "; color: var(--green); font-weight: 800; }
-  .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
-  .meta { font-size: 11.5px; color: var(--muted); }
 
-  /* Interactive Visual Setup Guides */
-  .guide-shell {
-    background: var(--panel); border: 1px solid var(--border); border-radius: 20px;
-    padding: 22px; margin-bottom: 48px; backdrop-filter: blur(14px);
+  /* Downloads */
+  .dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .dl-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+    padding: 22px; display: flex; flex-direction: column; gap: 12px;
+    transition: transform .15s, border-color .15s;
   }
-  .guide-tabs {
-    display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 18px;
-    border-bottom: 1px solid var(--border); padding-bottom: 12px;
+  .dl-card:hover { transform: translateY(-3px); border-color: var(--cyan); }
+  .dl-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .dl-ic { font-size: 32px; }
+  .ver-pill {
+    padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800;
+    background: rgba(16,185,129,0.16); color: #34D399; border: 1px solid rgba(16,185,129,0.4);
   }
-  .g-tab {
-    padding: 8px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 700;
-    border: 1px solid var(--border); background: rgba(5,9,18,0.65); color: var(--muted);
-    cursor: pointer; transition: 0.15s ease;
+  .dl-card h3 { font-size: 18px; font-weight: 800; }
+  .dl-meta { font-size: 12px; color: var(--cyan); font-weight: 700; }
+  .dl-desc { font-size: 13px; color: var(--muted); flex: 1; }
+
+  /* Guides Tabs */
+  .guide-tabs { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+  .gtab {
+    padding: 10px 18px; border-radius: 12px; border: 1px solid var(--border);
+    background: var(--card); color: var(--muted); font-size: 13.5px; font-weight: 800;
+    cursor: pointer; font-family: inherit;
   }
-  .g-tab:hover { color: var(--text); border-color: rgba(34,211,238,0.45); }
-  .g-tab.active {
-    background: linear-gradient(135deg, rgba(6,182,212,0.22), rgba(99,102,241,0.22));
-    border-color: var(--accent-l); color: var(--accent-l);
+  .gtab.active {
+    background: linear-gradient(135deg, var(--cyan-d), var(--indigo));
+    border-color: transparent; color: #fff;
   }
-  .guide-layout {
-    display: grid; grid-template-columns: 1.05fr 1fr; gap: 20px; align-items: start;
+  .guide-panel {
+    display: none; grid-template-columns: 1fr 1.05fr; gap: 24px; align-items: start;
+    background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 26px;
   }
-  .guide-visual {
-    background: #060b16; border: 1px solid rgba(34,211,238,0.28); border-radius: 16px;
-    padding: 12px; box-shadow: 0 16px 38px rgba(0,0,0,0.45); overflow: hidden;
+  .guide-panel.active { display: grid; }
+  .step-list { display: flex; flex-direction: column; gap: 13px; }
+  .step {
+    display: flex; gap: 13px; align-items: flex-start;
+    background: var(--bg-2); border: 1px solid rgba(56,78,118,0.42);
+    border-radius: 15px; padding: 13px 15px;
   }
-  .guide-visual svg { width: 100%; border-radius: 10px; }
-  .steps-list { display: flex; flex-direction: column; gap: 10px; }
-  .step-card {
-    background: rgba(5,9,18,0.72); border: 1px solid var(--border); border-radius: 13px;
-    padding: 13px 15px; display: flex; gap: 12px; align-items: flex-start;
+  .step-num {
+    width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--cyan-d), var(--indigo));
+    color: #fff; font-weight: 900; font-size: 13px; display: grid; place-items: center;
   }
-  .step-badge {
-    width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0;
-    background: rgba(34,211,238,0.16); border: 1px solid rgba(34,211,238,0.4);
-    color: var(--accent-l); font-size: 12px; font-weight: 800; display: grid; place-items: center;
-  }
-  .step-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
-  .step-card p { font-size: 12.5px; color: var(--muted); }
+  .step h4 { font-size: 14.5px; font-weight: 800; margin-bottom: 2px; }
+  .step p { font-size: 13px; color: var(--muted); }
   .code-pill {
-    display: inline-block; background: #0b1629; border: 1px solid rgba(34,211,238,0.3);
-    color: var(--accent-l); font-family: ui-monospace, Consolas, monospace; font-size: 11.5px;
-    padding: 1px 7px; border-radius: 6px; direction: ltr;
+    display: inline-block; padding: 1px 7px; border-radius: 6px;
+    background: rgba(34,211,238,0.14); color: var(--cyan);
+    font-family: ui-monospace, monospace; font-size: 12px;
   }
+  .guide-img {
+    border-radius: 18px; overflow: hidden; border: 1px solid rgba(34,211,238,0.28);
+    background: var(--bg);
+  }
+  .guide-img img, .guide-img svg { width: 100%; display: block; }
 
-  footer {
-    border-top: 1px solid var(--border); padding: 24px 0 32px; text-align: center;
-    color: var(--muted); font-size: 13px;
+  /* Docs Table */
+  .doc-table-wrap {
+    overflow-x: auto; background: var(--card); border: 1px solid var(--border); border-radius: 20px;
   }
-  footer b { color: var(--text); }
-  footer a { color: var(--accent-l); text-decoration: none; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { padding: 14px 16px; border-bottom: 1px solid rgba(56,78,118,0.35); text-align: start; vertical-align: top; }
+  th { background: var(--bg-2); color: var(--cyan); font-weight: 800; font-size: 12.5px; }
+  tr:last-child td { border-bottom: none; }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--border); padding: 34px 0;
+    background: rgba(5,9,18,0.85); margin-top: 30px;
+  }
+  .foot-in {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap;
+  }
+  .foot-links { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+  .foot-links a:hover { color: var(--cyan); }
 
   @media (max-width: 900px) {
-    .guide-layout { grid-template-columns: 1fr; }
+    .spot, .spot.rev, .guide-panel { grid-template-columns: 1fr; }
+    .hero { padding: 34px 0 24px; }
+    section { padding: 38px 0; }
   }
-  @media (max-width: 680px) {
-    .container { padding: 0 14px; }
-    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .hero { padding: 38px 0 26px; }
-    .guide-shell { padding: 15px; }
-    .brand span { max-width: 180px; }
-    .nav-actions .btn-sm { padding: 6px 10px; font-size: 11.5px; }
-    .grid { grid-template-columns: 1fr; }
+  @media (max-width: 600px) {
+    .nav-links a { font-size: 12.5px; }
+    .spot, .guide-panel { padding: 18px; }
   }
 </style>
 </head>
 <body>
-  <nav>
-    <div class="container nav-inner">
-      <a class="brand" href="#">
-        <img src="logo.png" alt="AK Suite" />
-        <div>
-          <strong>AK Suite</strong>
-          <span data-i18n="brandSub">Local LAN Media &amp; IPTV Tools</span>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">
+      <img src="./assets/logo.png" alt="AK Share Logo" />
+      <div>
+        <div class="brand-name">AK Share Suite</div>
+        <div class="brand-sub" data-en="Local Media &amp; IPTV Ecosystem" data-ar="منظومة البث المحلي و IPTV">Local Media &amp; IPTV Ecosystem</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#features" data-en="Features" data-ar="المميزات">Features</a>
+      <a href="#downloads" data-en="Downloads" data-ar="التحميل">Downloads</a>
+      <a href="#guides" data-en="Setup Guides" data-ar="خطوات التثبيت">Setup Guides</a>
+      <a href="#docs" data-en="IPTV Docs" data-ar="دليل IPTV">IPTV Docs</a>
+      <button class="lang-btn" id="langToggle" onclick="toggleLang()">العربية</button>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+  <!-- HERO -->
+  <header class="wrap hero">
+    <div class="hero-badge" data-en="✨ New: Brand Identity + IPTV Player (Xtream &amp; M3U8) + Nexo MX Player" data-ar="✨ جديد: هوية بصرية جديدة + مشغل IPTV (إكستريم و M3U8) + مشغل MX">✨ New: Brand Identity + IPTV Player (Xtream &amp; M3U8) + Nexo MX Player</div>
+    <h1 data-en="Stream Everything. Local LAN &amp; IPTV in One Suite." data-ar="شاهد كل شيء. بث محلي و IPTV في منظومة واحدة.">Stream Everything. Local LAN &amp; IPTV in One Suite.</h1>
+    <p data-en="Share movies, subtitles, files, and 1080p60 live PC screens over your home Wi-Fi — or switch instantly to the built-in Smarters/IBO-style IPTV player for Xtream Codes and M3U8 playlists." data-ar="شارك أفلامك وترجماتك وملفاتك وبث شاشة الكمبيوتر 60 فريم على الشبكة المحلية — أو انتقل فورًا لمشغل IPTV الاحترافي لتشغيل سيرفرات Xtream و M3U8.">Share movies, subtitles, files, and 1080p60 live PC screens over your home Wi-Fi — or switch instantly to the built-in Smarters/IBO-style IPTV player for Xtream Codes and M3U8 playlists.</p>
+    <div class="hero-cta">
+      <a href="#downloads" class="btn btn-primary" data-en="⬇ Download Latest Versions" data-ar="⬇ تحميل أحدث الإصدارات">⬇ Download Latest Versions</a>
+      <a href="#guides" class="btn" data-en="📖 Visual Setup Guides" data-ar="📖 شرح التثبيت بالصور">📖 Visual Setup Guides</a>
+    </div>
+    <div class="hero-img-wrap">
+      <img src="./assets/hero-showcase.jpg" alt="AK Share Suite Ecosystem — PC, Smart TV, Android Mobile" />
+    </div>
+  </header>
+
+  <!-- FEATURES -->
+  <section id="features" class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker" data-en="Full Feature Tour" data-ar="جولة المميزات الكاملة">Full Feature Tour</div>
+      <h2 data-en="Designed Like a Flagship Media Ecosystem" data-ar="مصممة بهوية وتجربة برامج عالمية">Designed Like a Flagship Media Ecosystem</h2>
+      <p data-en="One unified app across Windows PC, Android Phones, Android TV, and Samsung Tizen Smart TVs." data-ar="تجربة واحدة متكاملة على الكمبيوتر والموبايل و Android TV وشاشات Samsung Tizen.">One unified app across Windows PC, Android Phones, Android TV, and Samsung Tizen Smart TVs.</p>
+    </div>
+
+    <!-- Spotlight 1: IPTV + Mode Launcher -->
+    <div class="spot">
+      <div class="spot-visual">
+        <svg viewBox="0 0 640 380" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="380" fill="#050912"/>
+          <rect x="20" y="18" width="600" height="44" rx="12" fill="#0D1526" stroke="#26344E"/>
+          <circle cx="48" cy="40" r="13" fill="#06B6D4"/>
+          <text x="48" y="44" text-anchor="middle" fill="#050912" font-size="11" font-weight="900">TV</text>
+          <text x="72" y="45" fill="#F1F5F9" font-size="15" font-weight="800">AK IPTV Player</text>
+          <rect x="430" y="29" width="84" height="22" rx="11" fill="rgba(16,185,129,0.2)" stroke="#10B981"/>
+          <text x="472" y="44" text-anchor="middle" fill="#34D399" font-size="10.5" font-weight="700">ACTIVE</text>
+          <rect x="524" y="29" width="82" height="22" rx="11" fill="#17233B" stroke="#22D3EE"/>
+          <text x="565" y="44" text-anchor="middle" fill="#22D3EE" font-size="10.5" font-weight="700">⇄ Local</text>
+          <!-- Hero 4 Tiles -->
+          <rect x="20" y="78" width="142" height="128" rx="16" fill="#0891B2"/>
+          <text x="36" y="122" font-size="28">📺</text>
+          <text x="36" y="168" fill="#fff" font-size="18" font-weight="800">Live TV</text>
+          <text x="36" y="188" fill="#E0F2FE" font-size="11" font-weight="700">Groups &amp; Channels</text>
+          <rect x="173" y="78" width="142" height="128" rx="16" fill="#4F46E5"/>
+          <text x="189" y="122" font-size="28">🎬</text>
+          <text x="189" y="168" fill="#fff" font-size="18" font-weight="800">Movies</text>
+          <text x="189" y="188" fill="#E0E7FF" font-size="11" font-weight="700">VOD Categories</text>
+          <rect x="326" y="78" width="142" height="128" rx="16" fill="#0F766E"/>
+          <text x="342" y="122" font-size="28">🎞</text>
+          <text x="342" y="168" fill="#fff" font-size="18" font-weight="800">Series</text>
+          <text x="342" y="188" fill="#CCFBF1" font-size="11" font-weight="700">Seasons &amp; Episodes</text>
+          <rect x="479" y="78" width="141" height="128" rx="16" fill="#D97706"/>
+          <text x="495" y="122" font-size="28">★</text>
+          <text x="495" y="168" fill="#fff" font-size="18" font-weight="800">Favorites</text>
+          <text x="495" y="188" fill="#FEF3C7" font-size="11" font-weight="700">Saved &amp; Recent</text>
+          <!-- Nested Categories Preview -->
+          <rect x="20" y="222" width="190" height="140" rx="14" fill="#0D1526" stroke="#26344E"/>
+          <text x="34" y="246" fill="#22D3EE" font-size="11" font-weight="800">CATEGORIES</text>
+          <rect x="32" y="256" width="166" height="28" rx="8" fill="rgba(6,182,212,0.22)" stroke="#22D3EE"/>
+          <text x="42" y="274" fill="#22D3EE" font-size="11.5" font-weight="700">All Channels</text>
+          <rect x="32" y="290" width="166" height="26" rx="8" fill="#131F36"/>
+          <text x="42" y="307" fill="#CBD5E1" font-size="11">Sports HD</text>
+          <rect x="32" y="322" width="166" height="26" rx="8" fill="#131F36"/>
+          <text x="42" y="339" fill="#CBD5E1" font-size="11">Movies 4K</text>
+          <rect x="224" y="222" width="396" height="140" rx="14" fill="#0D1526" stroke="#26344E"/>
+          <text x="242" y="246" fill="#94A3B8" font-size="11" font-weight="700">NESTED ITEMS GRID · AUTO HTTPS → HTTP FALLBACK</text>
+          <rect x="240" y="258" width="112" height="90" rx="10" fill="#131F36" stroke="#22D3EE"/>
+          <rect x="248" y="266" width="36" height="15" rx="4" fill="#DC2626"/>
+          <text x="266" y="277" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="800">LIVE</text>
+          <text x="296" y="318" text-anchor="middle" fill="#F1F5F9" font-size="11" font-weight="700">Channel 1</text>
+          <rect x="366" y="258" width="112" height="90" rx="10" fill="#131F36" stroke="#26344E"/>
+          <text x="422" y="318" text-anchor="middle" fill="#F1F5F9" font-size="11" font-weight="700">Channel 2</text>
+          <rect x="492" y="258" width="112" height="90" rx="10" fill="#131F36" stroke="#26344E"/>
+          <text x="548" y="318" text-anchor="middle" fill="#F1F5F9" font-size="11" font-weight="700">Channel 3</text>
+        </svg>
+      </div>
+      <div class="spot-text">
+        <div class="sec-kicker" data-en="Smarters Pro / IBO Style" data-ar="واجهة احترافية زي Smarters و IBO">Smarters Pro / IBO Style</div>
+        <h3 data-en="External IPTV Player (Xtream &amp; M3U8)" data-ar="مشغل IPTV خارجي (Xtream و M3U8)">External IPTV Player (Xtream &amp; M3U8)</h3>
+        <p data-en="Use AK Share with or without a PC! Save multiple Xtream Codes logins and M3U8 playlists, browse nested Categories → Items with live counts, check full Account Info &amp; expiry dates, and switch seamlessly between Local and IPTV modes." data-ar="استخدم AK Share بالكمبيوتر أو بدونه! احفظ أكتر من سيرفر Xtream وقوائم M3U8، تصفح التصنيفات المتداخلة بالأعداد الحقيقية، اعرف تفاصيل حسابك وتاريخ الانتهاء، وحوّل بين اللوكال و IPTV في ثانية.">Use AK Share with or without a PC! Save multiple Xtream Codes logins and M3U8 playlists, browse nested Categories → Items with live counts, check full Account Info &amp; expiry dates, and switch seamlessly between Local and IPTV modes.</p>
+        <div class="tag-row">
+          <span class="tag">Xtream Codes API</span>
+          <span class="tag">M3U / M3U8</span>
+          <span class="tag">Auto HTTPS → HTTP</span>
+          <span class="tag">Multi-Playlist</span>
+          <span class="tag">Account Info</span>
+          <span class="tag">Startup Mode Picker</span>
         </div>
-      </a>
-      <div class="nav-actions">
-        <a class="btn btn-sm" href="#guides" data-i18n="navGuides">Setup Guides</a>
-        <a class="btn btn-primary btn-sm" href="#downloads" data-i18n="navDl">Downloads</a>
-        <button class="btn btn-sm" id="langBtn" onclick="toggleLang()">العربية</button>
       </div>
     </div>
-  </nav>
 
-  <main class="container">
-    <section class="hero">
-      <div class="pill" data-i18n="pill">● 100% Local LAN · Zero Internet Data</div>
-      <h1 data-i18n-html="heroTitle">Your Home Media, <span class="grad">Live Channels &amp; IPTV</span> Suite</h1>
-      <p data-i18n="heroSub">Stream movies, photos, subtitles, and live PC channels across Windows, Android phones, Android TVs, Samsung Smart TVs, and IPTV receivers — fast, private, and free on your local network.</p>
-      <div class="hero-btns">
-        <a class="btn btn-primary" href="#downloads" data-i18n="ctaDl">⬇ Browse All Downloads</a>
-        <a class="btn" href="#guides" data-i18n="ctaGuide">📖 Visual Setup Guides</a>
+    <!-- Spotlight 2: Nexo MX Player -->
+    <div class="spot rev">
+      <div class="spot-text">
+        <div class="sec-kicker" data-en="Identical Local &amp; IPTV Player" data-ar="نفس المشغل للوكال و IPTV">Identical Local &amp; IPTV Player</div>
+        <h3 data-en="Nexo Hub / MX-Style Video Player" data-ar="مشغل فيديو احترافي بستايل MX">Nexo Hub / MX-Style Video Player</h3>
+        <p data-en="Both Local movies and IPTV streams share the same premium dark player with crisp gestures, Cairo Arabic subtitles, screen zoom &amp; pan, sleep timer (auto-close app), background audio playback, speed control, and instant step-back swipe." data-ar="المشغل اللوكال ومشغل IPTV بيستخدموا نفس الواجهة والإمكانيات: ترجمة عربية بخط Cairo، إيماءات تاتش للصوت والسطوع، دبل تاب للتقديم، Zoom وتحريك الشاشة، Sleep Timer، وتشغيل في الخلفية.">Both Local movies and IPTV streams share the same premium dark player with crisp gestures, Cairo Arabic subtitles, screen zoom &amp; pan, sleep timer (auto-close app), background audio playback, speed control, and instant step-back swipe.</p>
+        <div class="tag-row">
+          <span class="tag">Double-Tap Seek</span>
+          <span class="tag">Pinch Zoom &amp; Pan</span>
+          <span class="tag">Brightness / Volume Swipe</span>
+          <span class="tag">Sleep Timer</span>
+          <span class="tag">Background Audio</span>
+          <span class="tag">SRT &amp; Embedded Subs</span>
+        </div>
       </div>
-    </section>
-
-    <div class="stats">
-      <div class="stat"><strong>5</strong><span data-i18n="stApps">Apps Included</span></div>
-      <div class="stat"><strong>0 MB</strong><span data-i18n="stNet">Internet Used</span></div>
-      <div class="stat"><strong>H.264 / 8K</strong><span data-i18n="stCodec">Direct &amp; Live</span></div>
-      <div class="stat"><strong>OTA</strong><span data-i18n="stOta">LAN Push Updates</span></div>
+      <div class="spot-visual">
+        <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="360" fill="#04070F"/>
+          <rect x="0" y="0" width="640" height="58" fill="rgba(0,0,0,0.75)"/>
+          <text x="26" y="36" fill="#F1F5F9" font-size="16" font-weight="800">←  Movie / Live Channel</text>
+          <text x="530" y="36" fill="#22D3EE" font-size="15">♡  ☾  ≡  ⋮</text>
+          <!-- Center Nexo Controls -->
+          <circle cx="220" cy="180" r="28" fill="rgba(15,23,42,0.85)" stroke="rgba(255,255,255,0.25)"/>
+          <text x="220" y="186" text-anchor="middle" fill="#fff" font-size="18">⏮</text>
+          <circle cx="320" cy="180" r="42" fill="#22D3EE"/>
+          <text x="320" y="191" text-anchor="middle" fill="#050912" font-size="28" font-weight="900">⏸</text>
+          <circle cx="420" cy="180" r="28" fill="rgba(15,23,42,0.85)" stroke="rgba(255,255,255,0.25)"/>
+          <text x="420" y="186" text-anchor="middle" fill="#fff" font-size="18">⏭</text>
+          <!-- Subtitle badge -->
+          <rect x="190" y="246" width="260" height="30" rx="8" fill="rgba(0,0,0,0.68)"/>
+          <text x="320" y="266" text-anchor="middle" fill="#FDE047" font-size="13.5" font-weight="700">Cairo Arabic Subtitles · HD</text>
+          <!-- Bottom Seek Bar -->
+          <text x="28" y="308" fill="#F1F5F9" font-size="12" font-family="monospace">14:22</text>
+          <rect x="78" y="301" width="484" height="6" rx="3" fill="#1E293B"/>
+          <rect x="78" y="301" width="240" height="6" rx="3" fill="#22D3EE"/>
+          <circle cx="318" cy="304" r="8" fill="#22D3EE"/>
+          <text x="574" y="308" fill="#F1F5F9" font-size="12" font-family="monospace">58:10</text>
+          <text x="320" y="338" text-anchor="middle" fill="#CBD5E1" font-size="13.5" font-weight="700">🔒    🔊    1.0x    ⇄    ↻    ⟳    ⛶    ↗</text>
+        </svg>
+      </div>
     </div>
 
-    <section id="downloads">
-      <div class="sec-head">
-        <div>
-          <h2 data-i18n="grpShareTitle">AK Share — Local Streaming Suite</h2>
-          <p data-i18n="grpShareSub">Stream movies, photos, live channels &amp; IPTV across PC, Smart TV, Samsung TV, and phone.</p>
-        </div>
+    <!-- Feature Grid -->
+    <div class="feat-grid">
+      <div class="feat-card">
+        <div class="ic-box">🖥️</div>
+        <h3 data-en="Live PC Broadcast (1080p60)" data-ar="بث شاشة الكمبيوتر لايف">Live PC Broadcast (1080p60)</h3>
+        <p data-en="Share full monitor or any open window to phones &amp; Smart TVs with cursor &amp; live audio." data-ar="اعمل بث مباشر لأي شاشة أو برنامج مفتوح على الكمبيوتر بالماوس والصوت لكل الأجهزة.">Share full monitor or any open window to phones &amp; Smart TVs with cursor &amp; live audio.</p>
+        <ul class="feat-list">
+          <li data-en="Multi-channel broadcasting &amp; live source switch" data-ar="أكتر من قناة وتبديل المصدر أثناء البث">Multi-channel broadcasting &amp; live source switch</li>
+          <li data-en="Auto audio device detection + mute toggle" data-ar="اكتشاف الصوت تلقائيًا وزرار كتم">Auto audio device detection + mute toggle</li>
+        </ul>
       </div>
-      <div class="grid" id="shareGrid"></div>
-
-      <div class="sec-head" style="margin-top:8px;">
-        <div>
-          <h2 data-i18n="grpDeskTitle">Desktop Media Player</h2>
-          <p data-i18n="grpDeskSub">Dedicated Windows suite for 8K/H.265 video and audio playback.</p>
-        </div>
+      <div class="feat-card">
+        <div class="ic-box">🔒</div>
+        <h3 data-en="Read-Only LAN Security" data-ar="أمان كامل للشبكة المحلية">Read-Only LAN Security</h3>
+        <p data-en="Approve or permanently trust devices by MAC address with optional PIN protection." data-ar="تحكم كامل في الأجهزة بالـ MAC Address ورمز PIN مع صلاحية قراءة ونسخ فقط بدون حذف.">Approve or permanently trust devices by MAC address with optional PIN protection.</p>
+        <ul class="feat-list">
+          <li data-en="Auto Wi-Fi discovery (zero IP typing)" data-ar="اكتشاف تلقائي للكمبيوتر بدون كتابة IP">Auto Wi-Fi discovery (zero IP typing)</li>
+          <li data-en="Live monitor &amp; OTA updates from PC" data-ar="مراقبة المشاهدة وتحديث هوائي OTA من الكمبيوتر">Live monitor &amp; OTA updates from PC</li>
+        </ul>
       </div>
-      <div class="grid" id="deskGrid"></div>
-    </section>
-
-    <section id="guides" class="guide-shell">
-      <div class="sec-head" style="margin-bottom:4px;">
-        <div>
-          <h2 data-i18n="guideTitle">Visual Setup &amp; Installation Guides</h2>
-          <p data-i18n="guideSub">Step-by-step illustrated instructions for every device on your local Wi-Fi / LAN.</p>
-        </div>
+      <div class="feat-card">
+        <div class="ic-box">🚀</div>
+        <h3 data-en="True Multi-Platform" data-ar="كل أجهزتك في مكان واحد">True Multi-Platform</h3>
+        <p data-en="Runs natively on Windows, Android Mobile, Android TV, and Samsung Tizen TVs." data-ar="شغال بسلاسة على ويندوز، أندرويد، Android TV، وشاشات Samsung Tizen.">Runs natively on Windows, Android Mobile, Android TV, and Samsung Tizen TVs.</p>
+        <ul class="feat-list">
+          <li data-en="Full remote D-Pad support on Smart TVs" data-ar="تحكم كامل بالريموت على الشاشات">Full remote D-Pad support on Smart TVs</li>
+          <li data-en="Direct /tv browser mode for instant access" data-ar="وضع المتصفح /tv للتشغيل الفوري بدون تثبيت">Direct /tv browser mode for instant access</li>
+        </ul>
       </div>
-      <div class="guide-tabs" id="guideTabs"></div>
-      <div class="guide-layout">
-        <div class="guide-visual" id="guideVisual"></div>
-        <div class="steps-list" id="guideSteps"></div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <p><b>AK Suite</b> — Developed by <b>Karim Atif</b> &copy; 2026</p>
-      <p style="margin-top:4px;font-size:12px;" data-i18n="footNote">Built for local networks · Read-Only file sharing by design.</p>
-      <p style="margin-top:4px;font-size:12px;"><a href="https://ak-share-pearl.vercel.app/">ak-share-pearl.vercel.app</a></p>
     </div>
-  </footer>
+  </section>
+
+  <!-- DOWNLOADS -->
+  <section id="downloads" class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker" data-en="Official Releases" data-ar="الإصدارات الرسمية">Official Releases</div>
+      <h2 data-en="Download AK Share Suite" data-ar="تحميل منظومة AK Share">Download AK Share Suite</h2>
+      <p data-en="Always up-to-date. The Windows Host installer automatically bundles the latest Mobile and TV APKs for LAN OTA updates." data-ar="أحدث الإصدارات دائمًا. نسخة الكمبيوتر بتحتوي بداخلها على أحدث نسخ الموبايل والشاشات للتحديث الهوائي.">Always up-to-date. The Windows Host installer automatically bundles the latest Mobile and TV APKs for LAN OTA updates.</p>
+    </div>
+    <div class="dl-grid" id="dlGrid"></div>
+  </section>
+
+  <!-- SETUP GUIDES -->
+  <section id="guides" class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker" data-en="Step-by-Step With Visuals" data-ar="خطوة بخطوة بالصور">Step-by-Step With Visuals</div>
+      <h2 data-en="Installation &amp; Setup Guides" data-ar="دليل التثبيت والتشغيل">Installation &amp; Setup Guides</h2>
+      <p data-en="Pick your device below to follow the exact setup steps." data-ar="اختار جهازك وشوف خطوات التثبيت والتشغيل بالتفصيل.">Pick your device below to follow the exact setup steps.</p>
+    </div>
+    <div class="guide-tabs" id="guideTabs"></div>
+    <div id="guidePanels"></div>
+  </section>
+
+  <!-- IPTV DOCS & TROUBLESHOOTING -->
+  <section id="docs" class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker" data-en="Reference Guide" data-ar="دليل مرجعي">Reference Guide</div>
+      <h2 data-en="IPTV &amp; Player Tips" data-ar="نصائح تشغيل IPTV والمشغل">IPTV &amp; Player Tips</h2>
+    </div>
+    <div class="doc-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-en="Topic / Error" data-ar="الموضوع / المشكلة">Topic / Error</th>
+            <th data-en="Solution / Built-in Behavior" data-ar="الحل / الميزة المدمجة">Solution / Built-in Behavior</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Unable to parse TLS packet header</b></td>
+            <td data-en="Many Xtream ports (e.g. 2095, 8080) use plain HTTP. AK IPTV automatically retries HTTP if HTTPS fails and saves the working protocol." data-ar="معظم بورتات Xtream (زي 2095 و 8080) بتشتغل HTTP مش HTTPS. التطبيق بيحوّل تلقائي لـ HTTP ويحفظه في البروفايل.">Many Xtream ports (e.g. 2095, 8080) use plain HTTP. AK IPTV automatically retries HTTP if HTTPS fails and saves the working protocol.</td>
+          </tr>
+          <tr>
+            <td data-en="<b>Stream freezes / codec issue</b>" data-ar="<b>تقطيع قناة أو صيغة غير مدعومة</b>"><b>Stream freezes / codec issue</b></td>
+            <td data-en="Switch between M3U8 and TS in Player Options (⋮), or tap ↗ External to play via MX Player / VLC." data-ar="بدّل بين M3U8 و TS من إعدادات المشغل (⋮)، أو اضغط ↗ External للتشغيل عبر MX Player أو VLC.">Switch between M3U8 and TS in Player Options (⋮), or tap ↗ External to play via MX Player / VLC.</td>
+          </tr>
+          <tr>
+            <td data-en="<b>Back-swipe navigation</b>" data-ar="<b>الرجوع خطوة خطوة (Back Swipe)</b>"><b>Back-swipe navigation</b></td>
+            <td data-en="Steps back one level inside the app: Modals → Player → Items → Categories → Dashboard → Playlists → Mode Picker." data-ar="السوايب بيرجّع خطوة واحدة فقط جوه التطبيق: الإعدادات ← المشغل ← القنوات ← التصنيفات ← الرئيسية ← القوائم ← اختيار الوضع.">Steps back one level inside the app: Modals → Player → Items → Categories → Dashboard → Playlists → Mode Picker.</td>
+          </tr>
+          <tr>
+            <td data-en="<b>Background Audio Playback</b>" data-ar="<b>التشغيل في الخلفية</b>"><b>Background Audio Playback</b></td>
+            <td data-en="Enabled by default. Toggle Background Playback ON/OFF inside Settings (⚙) or Player Options (⋮)." data-ar="مفعّل تلقائيًا. تقدر تشغّله أو تقفله من الإعدادات (⚙) أو خيارات المشغل (⋮).">Enabled by default. Toggle Background Playback ON/OFF inside Settings (⚙) or Player Options (⋮).</td>
+          </tr>
+          <tr>
+            <td data-en="<b>Samsung TV Instant Mode</b>" data-ar="<b>تشغيل سريع على شاشات Samsung</b>"><b>Samsung TV Instant Mode</b></td>
+            <td data-en="No Tizen Studio needed? Open http://&lt;PC-IP&gt;:47921/tv directly in the Samsung TV Browser." data-ar="بدون Tizen Studio؟ افتح http://&lt;PC-IP&gt;:47921/tv مباشرة في متصفح شاشة سامسونج.">No Tizen Studio needed? Open http://&lt;PC-IP&gt;:47921/tv directly in the Samsung TV Browser.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <div class="brand">
+      <img src="./assets/logo.png" alt="AK Share" style="width:34px;height:34px;" />
+      <div>
+        <div class="brand-name" style="font-size:15px;">AK Share Suite</div>
+        <div style="font-size:12px;color:var(--muted);">Developed by <b style="color:var(--text);">Karim Atif</b></div>
+      </div>
+    </div>
+    <div class="foot-links">
+      <a href="#features">Features</a>
+      <a href="#downloads">Downloads</a>
+      <a href="#guides">Guides</a>
+      <a href="https://github.com/Karimatif33/AK-Share" target="_blank">GitHub</a>
+    </div>
+  </div>
+</footer>
 
 <script>
-  function dlUrl(fileName) {
-    return `./downloads/${encodeURIComponent(fileName)}`;
-  }
+  var LANG = 'en';
 
-  const APPS = [
+  var APPS = [
     {
-      id: "host", icon: "🖥️", os: "Windows x64", version: "6.3.1", size: "1.0 MB",
-      file: "AK Share Host Setup 6.3.1.exe",
-      name: "AK Share Host",
-      desc_en: "All-in-one LAN server (bundles Mobile & TV APKs inside for instant Push OTA!), live H.264+AAC channels, /tv browser mode, .ts transcoding, .srt subs & M3U/Xtream IPTV.",
-      desc_ar: "مثبت شامل للكمبيوتر (مدمج جواه أحدث نسخ الموبايل والشاشة للـ Push OTA فورًا!) + بث صوت وصورة 60 فريم ورابط /tv وتحويل .ts وترجمة .srt وIPTV داخلي.",
-      feats_en: ["Built-in Mobile & TV APKs for instant OTA Push", "Real H.264+AAC live channels (up to 60fps)", "Auto-detect active USB/system audio + /tv route", "Built-in M3U & Xtream Codes IPTV"],
-      feats_ar: ["مدمج جواه الـ APKs للـ OTA Push فورًا", "بث صوت وصورة H.264+AAC حتى 60 فريم", "اكتشاف تلقائي للصوت + رابط /tv للسامسونج", "سيرفر M3U و Xtream Codes داخلي"]
+      id: 'host', icon: '🖥️', os: 'Windows x64', version: '6.3.1', size: '1.1 MB',
+      file: 'AK Share Host Setup 6.3.1.exe',
+      titleEn: 'AK Share Host (PC)', titleAr: 'AK Share Host (كمبيوتر)',
+      descEn: 'Local LAN media server, 1080p60 live broadcast channels, device monitor & bundled OTA APK pusher.',
+      descAr: 'سيرفر البث المحلي، قنوات بث الشاشة 60 فريم، مراقبة الأجهزة، وتحديث هوائي للموبايل والشاشات.'
     },
     {
-      id: "tv", icon: "📺", os: "Android TV", version: "6.3.1", size: "496 KB",
-      file: "AK Share TV 6.3.1.apk",
-      name: "AK Share TV",
-      desc_en: "Full D-pad Smart TV player with live H.264+AAC audio/video, Mute toggle, .ts auto-compat, .srt/.vtt Arabic subtitles, screen pan/zoom memory, and Save APK OTA.",
-      desc_ar: "تطبيق الشاشات السمارت بالريموت مع بث مباشر صوت وصورة وزر كتم الصوت وتحويل .ts وترجمة عربية وذاكرة موضع الشاشة وتحديث OTA.",
-      feats_en: ["Live HD+Audio + auto MJPEG fallback", "Fast 10s arrow seek + custom seconds", "Arabic cp1256/UTF-8 subtitle layer fix", "Save APK auto-opens Downloads folder"],
-      feats_ar: ["بث مباشر صوت وصورة + زر Sound/Mute", "تقديم سريع بالأسهم (10 ثواني قابل للتعديل)", "دعم ترجمة عربية UTF-8 و Windows-1256", "حفظ الـ APK مع فتح فولدر التحميل تلقائيًا"]
+      id: 'mobile', icon: '📱', os: 'Android 7+', version: '6.2.1', size: '496 KB',
+      file: 'AK Share 6.2.1.apk',
+      titleEn: 'AK Share Mobile', titleAr: 'AK Share للموبايل',
+      descEn: 'Local + External IPTV (Xtream / M3U8) with Nexo MX-style player, gestures, background play & step-back swipe.',
+      descAr: 'بث محلي + مشغل IPTV خارجي بستايل MX، إيماءات تاتش، تشغيل في الخلفية، وسوايب باك خطوة بخطوة.'
     },
     {
-      id: "tizen", icon: "🟦", os: "Samsung TV", version: "6.3.1", size: "415 KB",
-      file: "AK Share Samsung TV 6.3.1.wgt",
-      name: "AK Share Samsung TV",
-      desc_en: "Tizen Web App (.wgt) for Samsung Smart TVs with remote keys (Back/Play/FF/RW), subtitles, live channel, or instant /tv browser mode.",
-      desc_ar: "نسخة شاشات سامسونج (Tizen .wgt) متوافقة مع ريموت سامسونج والترجمة والبث المباشر، أو تشتغل فورًا من متصفح الشاشة عبر رابط /tv.",
-      feats_en: ["Ready .wgt package for Samsung Developer Mode", "Samsung remote keys (10009 Back & media keys)", "Instant no-install /tv browser mode", "Includes Arabic step-by-step setup guide"],
-      feats_ar: ["ملف .wgt جاهز عبر Developer Mode", "دعم أزرار ريموت سامسونج بالكامل", "تعمل فورًا بدون تسطيب عبر رابط /tv", "دليل خطوات التثبيت بالعربي داخل الصفحة"]
+      id: 'tv', icon: '📺', os: 'Android TV', version: '6.3.1', size: '505 KB',
+      file: 'AK Share TV 6.3.1.apk',
+      titleEn: 'AK Share TV', titleAr: 'AK Share للشاشات Android TV',
+      descEn: 'Smart TV remote D-Pad UI, live channels with audio, subtitles, IPTV player & OTA update support.',
+      descAr: 'واجهة ريموت كاملة للشاشات، بث لايف بالصوت، ترجمات عربية، مشغل IPTV، وتحديث هوائي OTA.'
     },
     {
-      id: "mobile", icon: "📱", os: "Android", version: "6.2.1", size: "488 KB",
-      file: "AK Share 6.2.1.apk",
-      name: "AK Share Mobile",
-      desc_en: "Nexo-styled mobile player with pinch-zoom only, instant back-swipe exit, live H.264+AAC channel + Mute button, pull-to-refresh, Sleep Timer & OTA.",
-      desc_ar: "تطبيق الموبايل بتصميم عصري مع زوم بالتاتش فقط وخروج فوري بالسوايب وبث مباشر صوت وصورة وسحب من فوق للتحديث ومؤقت نوم وOTA.",
-      feats_en: ["Live H.264+AAC channel + Mute & landscape", "Pull-to-refresh & instant back-swipe exit", "Pinch-zoom only + animated loading ring", "Arabic fonts, Sleep Timer & Wi-Fi band OTA"],
-      feats_ar: ["بث مباشر صوت وصورة مع زر Mute ووضع أفقي", "سحب من فوق للتحديث وخروج فوري بالسوايب", "زوم بالتاتش فقط + لودر تحميل متحرك", "خطوط عربية ومؤقت نوم وتحديث هوائي"]
+      id: 'tizen', icon: '🟦', os: 'Samsung Tizen', version: '6.3.1', size: '426 KB',
+      file: 'AK Share Samsung TV 6.3.1.wgt',
+      titleEn: 'AK Share Samsung TV', titleAr: 'AK Share لشاشات Samsung',
+      descEn: 'Tizen .wgt package with Samsung remote keys, local streaming, live channels & external IPTV player.',
+      descAr: 'ملف .wgt لشاشات سامسونج مع أزرار الريموت، البث المحلي، القنوات المباشرة، ومشغل IPTV.'
     },
     {
-      id: "media", icon: "🎬", os: "Windows x64", version: "10.0.0", size: "34.9 MB",
-      file: "AK Media Native Setup 10.0.0.exe",
-      name: "AK Media Native",
-      desc_en: "Native C# + libmpv suite with separate AK Video (8K/H.265) and AK Audio players, instant seeking, playlists, and resume memory.",
-      desc_ar: "حزمة مشغلات أصلية بمحرك libmpv تشمل AK Video (8K/H.265) وAK Audio منفصلين مع تقديم فوري وبلاي ليست وحفظ الموضع.",
-      feats_en: ["Hardware-accelerated 8K & H.265 playback", "Separate AK Video & AK Audio apps", "Instant seeking & embedded subtitle picker", "Smart playlists & per-file resume memory"],
-      feats_ar: ["تشغيل سلس حتى 8K و H.265 بكارت الشاشة", "تطبيقين منفصلين: AK Video و AK Audio", "تقديم فوري واختيار الترجمات المدمجة", "قوائم تشغيل وحفظ آخر موضع"]
+      id: 'media', icon: '🎬', os: 'Windows x64', version: '10.0.0', size: '34.1 MB',
+      file: 'AK Media Native Setup 10.0.0.exe',
+      titleEn: 'AK Media Native', titleAr: 'AK Media Native (مشغل ويندوز)',
+      descEn: 'Standalone desktop media player with modern dark interface and hardware acceleration.',
+      descAr: 'مشغل فيديو مستقل للكمبيوتر بواجهة عصرية داكنة وتسريع كارت الشاشة.'
     }
   ];
 
-  // Crisp Dark-Mode Inline SVG UI Mockups (100% responsive, zero broken text, 0ms load!)
-  const GUIDE_SVGS = {
-    pc: `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
-      <rect width="640" height="360" rx="14" fill="#060B16"/>
-      <rect x="0" y="0" width="640" height="44" rx="14" fill="#0B1324"/>
-      <circle cx="24" cy="22" r="6" fill="#EF4444"/><circle cx="44" cy="22" r="6" fill="#F59E0B"/><circle cx="64" cy="22" r="6" fill="#10B981"/>
-      <text x="90" y="27" fill="#E2E8F0" font-size="14" font-weight="700" font-family="Inter,sans-serif">AK Share Host v6.1.5</text>
-      <rect x="515" y="10" width="108" height="24" rx="12" fill="#064E3B" stroke="#10B981"/>
-      <circle cx="530" cy="22" r="4" fill="#34D399"/>
-      <text x="540" y="26" fill="#34D399" font-size="11" font-weight="700" font-family="Inter,sans-serif">PORT 47921</text>
-      <!-- Sidebar -->
-      <rect x="12" y="56" width="128" height="290" rx="10" fill="#0B1324" stroke="#1E293B"/>
-      <rect x="22" y="68" width="108" height="28" rx="7" fill="#083344" stroke="#22D3EE"/>
-      <text x="36" y="86" fill="#22D3EE" font-size="12" font-weight="700" font-family="Inter,sans-serif">Overview</text>
-      <text x="36" y="118" fill="#94A3B8" font-size="12" font-family="Inter,sans-serif">Devices</text>
-      <text x="36" y="148" fill="#94A3B8" font-size="12" font-family="Inter,sans-serif">Shares</text>
-      <text x="36" y="178" fill="#94A3B8" font-size="12" font-family="Inter,sans-serif">IPTV (M3U)</text>
-      <text x="36" y="208" fill="#94A3B8" font-size="12" font-family="Inter,sans-serif">Live Channel</text>
-      <rect x="22" y="226" width="108" height="28" rx="7" fill="#1E1B4B" stroke="#6366F1"/>
-      <text x="36" y="244" fill="#A5B4FC" font-size="12" font-weight="700" font-family="Inter,sans-serif">OTA Updates</text>
-      <!-- QR Card -->
-      <rect x="156" y="56" width="210" height="190" rx="12" fill="#0D1525" stroke="#1E293B"/>
-      <text x="174" y="80" fill="#E2E8F0" font-size="13" font-weight="700" font-family="Inter,sans-serif">Scan to Connect (LAN)</text>
-      <rect x="206" y="92" width="110" height="110" rx="10" fill="#FFFFFF"/>
-      <rect x="218" y="104" width="28" height="28" fill="#050912"/><rect x="224" y="110" width="16" height="16" fill="#fff"/><rect x="228" y="114" width="8" height="8" fill="#050912"/>
-      <rect x="276" y="104" width="28" height="28" fill="#050912"/><rect x="282" y="110" width="16" height="16" fill="#fff"/><rect x="286" y="114" width="8" height="8" fill="#050912"/>
-      <rect x="218" y="162" width="28" height="28" fill="#050912"/><rect x="224" y="168" width="16" height="16" fill="#fff"/><rect x="228" y="172" width="8" height="8" fill="#050912"/>
-      <rect x="254" y="138" width="12" height="12" fill="#06B6D4"/><rect x="272" y="150" width="12" height="12" fill="#050912"/><rect x="288" y="172" width="14" height="14" fill="#050912"/>
-      <text x="261" y="226" text-anchor="middle" fill="#22D3EE" font-size="12" font-family="monospace">192.168.1.105:47921</text>
-      <!-- Shares Card -->
-      <rect x="380" y="56" width="246" height="190" rx="12" fill="#0D1525" stroke="#1E293B"/>
-      <text x="398" y="80" fill="#E2E8F0" font-size="13" font-weight="700" font-family="Inter,sans-serif">Shared Folders</text>
-      <rect x="396" y="96" width="214" height="36" rx="8" fill="#070C17" stroke="#1E293B"/>
-      <text x="412" y="119" fill="#FDE047" font-size="12" font-weight="600" font-family="Inter,sans-serif">D:\Movies</text>
-      <rect x="396" y="140" width="214" height="36" rx="8" fill="#070C17" stroke="#1E293B"/>
-      <text x="412" y="163" fill="#FDE047" font-size="12" font-weight="600" font-family="Inter,sans-serif">E:\Series</text>
-      <rect x="396" y="190" width="214" height="36" rx="9" fill="url(#g1)"/>
-      <text x="503" y="213" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800" font-family="Inter,sans-serif">+ Add Folder (Read-Only)</text>
-      <!-- OTA Bar -->
-      <rect x="156" y="260" width="470" height="86" rx="12" fill="#0D1525" stroke="#22D3EE" stroke-opacity="0.45"/>
-      <text x="176" y="286" fill="#22D3EE" font-size="13" font-weight="800" font-family="Inter,sans-serif">Built-in LAN OTA Updates (APKs Bundled)</text>
-      <rect x="176" y="298" width="140" height="32" rx="8" fill="#083344" stroke="#22D3EE"/>
-      <text x="246" y="319" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="Inter,sans-serif">Push to TV v6.1.3</text>
-      <rect x="328" y="298" width="150" height="32" rx="8" fill="#1E1B4B" stroke="#6366F1"/>
-      <text x="403" y="319" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="Inter,sans-serif">Push Phone v6.0.1</text>
-      <rect x="490" y="298" width="116" height="32" rx="8" fill="#064E3B" stroke="#10B981"/>
-      <text x="548" y="319" text-anchor="middle" fill="#34D399" font-size="12" font-weight="700" font-family="Inter,sans-serif">Push ALL</text>
-      <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#06B6D4"/><stop offset="1" stop-color="#6366F1"/></linearGradient></defs>
-    </svg>`,
-
-    android: `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
-      <rect width="640" height="360" rx="14" fill="#060B16"/>
-      <!-- Phone Landscape Frame -->
-      <rect x="64" y="42" width="512" height="276" rx="28" fill="#0B1324" stroke="#22D3EE" stroke-width="3"/>
-      <rect x="84" y="58" width="472" height="244" rx="16" fill="#02050C"/>
-      <!-- Top Bar -->
-      <rect x="84" y="58" width="472" height="44" rx="16" fill="rgba(0,0,0,0.65)"/>
-      <text x="108" y="85" fill="#fff" font-size="15" font-weight="700" font-family="Inter,sans-serif">←  AK Share Mobile · HD + Audio</text>
-      <rect x="458" y="69" width="84" height="22" rx="11" fill="#064E3B"/>
-      <text x="500" y="84" text-anchor="middle" fill="#34D399" font-size="10" font-weight="800" font-family="Inter,sans-serif">LAN ONLY</text>
-      <!-- Center Play & Gesture Hints -->
-      <circle cx="320" cy="176" r="34" fill="#06B6D4"/>
-      <polygon points="311,160 311,192 339,176" fill="#050912"/>
-      <rect x="112" y="138" width="84" height="72" rx="12" fill="#0D1525" stroke="#1E293B"/>
-      <text x="154" y="170" text-anchor="middle" fill="#FDE047" font-size="22">☀</text>
-      <text x="154" y="194" text-anchor="middle" fill="#94A3B8" font-size="10" font-weight="700" font-family="Inter,sans-serif">Brightness</text>
-      <rect x="444" y="138" width="84" height="72" rx="12" fill="#0D1525" stroke="#1E293B"/>
-      <text x="486" y="170" text-anchor="middle" fill="#22D3EE" font-size="22">🔊</text>
-      <text x="486" y="194" text-anchor="middle" fill="#94A3B8" font-size="10" font-weight="700" font-family="Inter,sans-serif">System Vol</text>
-      <!-- Progress & Controls -->
-      <rect x="108" y="246" width="424" height="8" rx="4" fill="#1E293B"/>
-      <rect x="108" y="246" width="248" height="8" rx="4" fill="#22D3EE"/>
-      <circle cx="356" cy="250" r="7" fill="#fff"/>
-      <text x="320" y="282" text-anchor="middle" fill="#CBD5E1" font-size="12" font-weight="700" font-family="Inter,sans-serif">Pinch Zoom Only  ·  Double-Tap Seek  ·  Pull to Refresh</text>
-    </svg>`,
-
-    tv: `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
-      <rect width="640" height="360" rx="14" fill="#060B16"/>
-      <!-- TV Screen -->
-      <rect x="34" y="28" width="470" height="272" rx="14" fill="#0B1324" stroke="#334155" stroke-width="5"/>
-      <rect x="204" y="302" width="130" height="10" rx="5" fill="#334155"/>
-      <rect x="164" y="314" width="210" height="12" rx="6" fill="#1E293B"/>
-      <!-- Header -->
-      <text x="58" y="64" fill="#22D3EE" font-size="16" font-weight="800" font-family="Inter,sans-serif">AK Share TV v6.1.3</text>
-      <rect x="380" y="45" width="104" height="26" rx="8" fill="#172136" stroke="#22D3EE"/>
-      <text x="432" y="62" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="Inter,sans-serif">View: GRID</text>
-      <!-- Live Card + Movie Tiles -->
-      <rect x="58" y="88" width="132" height="86" rx="10" fill="#291119" stroke="#EF4444" stroke-width="2"/>
-      <text x="124" y="128" text-anchor="middle" fill="#FCA5A5" font-size="13" font-weight="800" font-family="Inter,sans-serif">● LIVE PC</text>
-      <text x="124" y="150" text-anchor="middle" fill="#CBD5E1" font-size="10" font-family="Inter,sans-serif">HD + Audio</text>
-      <rect x="204" y="88" width="132" height="86" rx="10" fill="#0F1624" stroke="#22D3EE" stroke-width="3"/>
-      <text x="270" y="128" text-anchor="middle" fill="#fff" font-size="13" font-weight="800" font-family="Inter,sans-serif">▶ Resume</text>
-      <text x="270" y="150" text-anchor="middle" fill="#22D3EE" font-size="10" font-family="Inter,sans-serif">42:15</text>
-      <rect x="350" y="88" width="132" height="86" rx="10" fill="#0F1624" stroke="#26324A"/>
-      <text x="416" y="135" text-anchor="middle" fill="#94A3B8" font-size="12" font-weight="700" font-family="Inter,sans-serif">D:\Movies</text>
-      <!-- Subtitle Preview -->
-      <rect x="96" y="218" width="346" height="36" rx="8" fill="rgba(0,0,0,0.8)" stroke="#334155"/>
-      <text x="269" y="241" text-anchor="middle" fill="#FDE047" font-size="13" font-weight="700" font-family="Inter,sans-serif">CC Ready · Arabic / UTF-8 / cp1256</text>
-      <text x="269" y="282" text-anchor="middle" fill="#64748B" font-size="10.5" font-family="Inter,sans-serif">Developed by Karim Atif · ak-share-pearl.vercel.app</text>
-      <!-- Remote Control -->
-      <rect x="526" y="56" width="84" height="236" rx="22" fill="#0D1525" stroke="#475569" stroke-width="2"/>
-      <circle cx="568" cy="126" r="28" fill="#172136" stroke="#22D3EE"/>
-      <circle cx="568" cy="126" r="10" fill="#22D3EE"/>
-      <text x="568" y="90" text-anchor="middle" fill="#94A3B8" font-size="10" font-weight="700" font-family="Inter,sans-serif">D-PAD</text>
-      <text x="568" y="190" text-anchor="middle" fill="#CBD5E1" font-size="10" font-weight="700" font-family="Inter,sans-serif">◄ -10s  +10s ►</text>
-      <rect x="544" y="212" width="48" height="22" rx="6" fill="#083344" stroke="#22D3EE"/>
-      <text x="568" y="227" text-anchor="middle" fill="#22D3EE" font-size="10" font-weight="700" font-family="Inter,sans-serif">OK</text>
-      <rect x="544" y="244" width="48" height="22" rx="6" fill="#1E293B"/>
-      <text x="568" y="259" text-anchor="middle" fill="#CBD5E1" font-size="10" font-weight="700" font-family="Inter,sans-serif">BACK</text>
-    </svg>`,
-
-    samsung: `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
-      <rect width="640" height="360" rx="14" fill="#060B16"/>
-      <rect x="56" y="42" width="528" height="266" rx="16" fill="#0B1324" stroke="#6366F1" stroke-width="3"/>
-      <text x="320" y="84" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="800" font-family="Inter,sans-serif">Samsung Tizen TV — Two Ways</text>
-      <!-- Option 1 -->
-      <rect x="86" y="108" width="222" height="170" rx="14" fill="#083344" stroke="#22D3EE" stroke-width="2"/>
-      <text x="197" y="138" text-anchor="middle" fill="#22D3EE" font-size="13" font-weight="800" font-family="Inter,sans-serif">OPTION 1 · INSTANT</text>
-      <text x="197" y="166" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" font-family="Inter,sans-serif">Samsung Internet Browser</text>
-      <rect x="108" y="186" width="178" height="34" rx="8" fill="#050912" stroke="#22D3EE"/>
-      <text x="197" y="208" text-anchor="middle" fill="#22D3EE" font-size="12" font-family="monospace">192.168.1.105:47921/tv</text>
-      <text x="197" y="250" text-anchor="middle" fill="#CBD5E1" font-size="11" font-family="Inter,sans-serif">No install needed · Auto-IP</text>
-      <!-- Option 2 -->
-      <rect x="332" y="108" width="222" height="170" rx="14" fill="#1E1B4B" stroke="#818CF8" stroke-width="2"/>
-      <text x="443" y="138" text-anchor="middle" fill="#A5B4FC" font-size="13" font-weight="800" font-family="Inter,sans-serif">OPTION 2 · .WGT APP</text>
-      <text x="443" y="166" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" font-family="Inter,sans-serif">Apps → Press 1 2 3 4 5</text>
-      <rect x="382" y="184" width="122" height="36" rx="18" fill="#10B981"/>
-      <circle cx="484" cy="202" r="14" fill="#fff"/>
-      <text x="424" y="207" text-anchor="middle" fill="#052E16" font-size="12" font-weight="800" font-family="Inter,sans-serif">DEV ON</text>
-      <text x="443" y="250" text-anchor="middle" fill="#CBD5E1" font-size="11" font-family="Inter,sans-serif">Install via Tizen Studio sdb</text>
-      <text x="320" y="336" text-anchor="middle" fill="#64748B" font-size="12" font-family="Inter,sans-serif">Same Wi-Fi / LAN · Zero Internet Data · Remote Key 10009 Supported</text>
-    </svg>`
-  };
-
-  const GUIDES = {
-    pc: {
-      label_en: "🖥️ Windows PC Host", label_ar: "🖥️ سيرفر الكمبيوتر",
-      steps_en: [
-        { t: "Download & Install", d: 'Run <span class="code-pill">AK Share Host Setup 6.3.1.exe</span>. Both the latest Mobile &amp; TV APKs are already bundled inside.' },
-        { t: "Allow Windows Firewall", d: 'When prompted, allow access on Private &amp; Public networks (ports <span class="code-pill">TCP 47921</span> &amp; <span class="code-pill">UDP 47922</span>).' },
-        { t: "Add Your Folders", d: 'Open <b>Shares</b> → click <b>+ Add Folder</b>. Everything is shared <b>Read-Only</b> on your local LAN.' },
-        { t: "Push Updates / Start Live", d: 'Use <b>OTA Updates</b> to push APKs over Wi-Fi, or <b>Live Channel</b> to stream any screen/window with audio (H.264+AAC).' }
+  var GUIDES = [
+    {
+      id: 'pc', labelEn: 'Windows PC', labelAr: 'الكمبيوتر (Windows)',
+      visual: '<img src="./assets/guide-pc.jpg" alt="PC Host Dashboard" />',
+      stepsEn: [
+        { t: 'Download & Install', d: 'Run <span class="code-pill">AK Share Host Setup 6.3.1.exe</span>. Shortcuts are added to your Desktop.' },
+        { t: 'Add Shared Folders', d: 'Open AK Share Host → <b>Shares</b> → add movies or folders (read-only by default).' },
+        { t: 'Start Live Channel (Optional)', d: 'Go to <b>Live Channel</b> → choose monitor/window &amp; audio device → click <b>Start</b>.' },
+        { t: 'Approve Devices & Push Updates', d: 'Use <b>Approve / ★ Trust</b> for phones &amp; TVs, and push new APKs over Wi-Fi via <b>OTA Updates</b>.' }
       ],
-      steps_ar: [
-        { t: "التحميل والتثبيت", d: 'شغّل <span class="code-pill">AK Share Host Setup 6.3.1.exe</span> — أحدث نسختين للموبايل والشاشة مدمجين جواه تلقائيًا.' },
-        { t: "السماح في الفايروول", d: 'أول ما يفتح اضغط Allow access على Private و Public (بورت <span class="code-pill">TCP 47921</span> و <span class="code-pill">UDP 47922</span>).' },
-        { t: "إضافة الفولدرات", d: 'افتح تبويب <b>Shares</b> واضغط <b>+ Add Folder</b> — المشاركة كلها <b>للقراءة فقط</b> على شبكتك.' },
-        { t: "بث القنوات وإرسال التحديثات", d: 'من <b>OTA Updates</b> ابعت التطبيقات للأجهزة، ومن <b>Live Channel</b> اعمل بث صوت وصورة حتى 60 فريم.' }
+      stepsAr: [
+        { t: 'التحميل والتثبيت', d: 'شغّل <span class="code-pill">AK Share Host Setup 6.3.1.exe</span> — بيضيف أيقونة على الديسكتوب تلقائيًا.' },
+        { t: 'إضافة الفولدرات', d: 'افتح البرنامج ← <b>Shares</b> ← اختار فولدرات الأفلام أو الملفات (قراءة ونسخ فقط).' },
+        { t: 'تشغيل قناة بث مباشر', d: 'من <b>Live Channel</b> اختار الشاشة أو الويندو وجهاز الصوت واضغط <b>Start</b>.' },
+        { t: 'الموافقة والتحديث الهوائي', d: 'اضغط <b>Approve / Trust</b> للأجهزة الجديدة، وابعت التحديثات للشاشات والموبايل من <b>OTA Updates</b>.' }
       ]
     },
-    android: {
-      label_en: "📱 Android Phone", label_ar: "📱 موبايل أندرويد",
-      steps_en: [
-        { t: "Install the APK once", d: 'Download <span class="code-pill">AK Share 6.2.1.apk</span> and install it on your phone (same Wi-Fi as your PC).' },
-        { t: "Auto-Connect", d: 'The app scans your Wi-Fi automatically — just tap your PC name. Then click <b>Approve / Trust</b> on the PC.' },
-        { t: "Gestures &amp; Live Channel", d: 'Swipe left/right to seek, up/down for brightness &amp; system volume, pinch to zoom only, and pull down to refresh.' },
-        { t: "Future Updates (No USB)", d: 'Next time, just press <b>Push Phone</b> on PC and tap <b>Update Now</b> on your phone.' }
+    {
+      id: 'mobile', labelEn: 'Android Phone', labelAr: 'الموبايل (Android)',
+      visual: '<svg viewBox="0 0 540 340" xmlns="http://www.w3.org/2000/svg"><rect width="540" height="340" fill="#050912"/><rect x="175" y="18" width="190" height="304" rx="28" fill="#0D1526" stroke="#22D3EE" stroke-width="2"/><rect x="190" y="42" width="160" height="256" rx="14" fill="#070C18"/><text x="270" y="84" text-anchor="middle" fill="#F1F5F9" font-size="14" font-weight="800">AK Share Suite</text><rect x="204" y="102" width="132" height="72" rx="14" fill="rgba(6,182,212,0.18)" stroke="#22D3EE"/><text x="270" y="132" text-anchor="middle" font-size="22">🖥️</text><text x="270" y="156" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">Local AK Share</text><rect x="204" y="186" width="132" height="72" rx="14" fill="rgba(99,102,241,0.22)" stroke="#818CF8"/><text x="270" y="216" text-anchor="middle" font-size="22">📺</text><text x="270" y="240" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">IPTV Player</text><text x="270" y="280" text-anchor="middle" fill="#94A3B8" font-size="9.5" font-weight="700">Always Ask · Local · IPTV</text></svg>',
+      stepsEn: [
+        { t: 'Install the APK', d: 'Download <span class="code-pill">AK Share 6.2.1.apk</span> and install it (allow Unknown Apps if asked).' },
+        { t: 'Choose Your Mode', d: 'On launch pick <b>Local AK Share</b> or <b>IPTV Player</b> — you can save a default or switch anytime.' },
+        { t: 'Add IPTV Playlist (Optional)', d: 'Tap <b>+ Add Playlist</b> → enter Xtream Codes or M3U8 URL. HTTPS auto-falls back to HTTP.' },
+        { t: 'Enjoy MX-Style Player', d: 'Swipe for volume/brightness, double-tap to seek, pinch to zoom, and use background audio.' }
       ],
-      steps_ar: [
-        { t: "تثبيت التطبيق مرة واحدة", d: 'حمّل <span class="code-pill">AK Share 6.2.1.apk</span> وثبّته على الموبايل (على نفس شبكة الواي فاي).' },
-        { t: "الاتصال التلقائي", d: 'التطبيق بيلقط الكمبيوتر لوحده — اضغط عليه وبعدها وافق بـ <b>Approve / Trust</b> من الكمبيوتر.' },
-        { t: "التحكم والبث المباشر", d: 'اسحب يمين/شمال للتقديم، فوق/تحت للسطوع والصوت، زوم بصوباعين فقط، وشد لتحت لتحديث القائمة.' },
-        { t: "التحديثات القادمة بدون كابل", d: 'أي إصدار جديد هتبعته بـ <b>Push</b> من الكمبيوتر وتضغط <b>Update Now</b> على الموبايل.' }
+      stepsAr: [
+        { t: 'تثبيت التطبيق', d: 'حمّل <span class="code-pill">AK Share 6.2.1.apk</span> وثبّته على الموبايل (فعّل التثبيت من مصادر غير معروفة).' },
+        { t: 'اختيار وضع التشغيل', d: 'عند الفتح اختار <b>Local AK Share</b> أو <b>IPTV Player</b> مع إمكانية التثبيت أو التبديل في أي وقت.' },
+        { t: 'إضافة سيرفر IPTV', d: 'اضغط <b>+ Add Playlist</b> وأدخل بيانات Xtream أو رابط M3U8 (يتحول تلقائي لـ HTTP لو لزم).' },
+        { t: 'مشغل MX متكامل', d: 'اسحب للصوت والسطوع، دبل تاب للتقديم، Zoom بصباعين، وتشغيل الصوت في الخلفية.' }
       ]
     },
-    tv: {
-      label_en: "📺 Android Smart TV", label_ar: "📺 شاشة أندرويد TV",
-      steps_en: [
-        { t: "Install once on TV", d: 'Download <span class="code-pill">AK Share TV 6.3.1.apk</span> via USB or TV browser and install it.' },
-        { t: "Approve TV Permanently", d: 'Connect to your PC IP (port <span class="code-pill">47921</span>), then click <b>Trust</b> on PC so it never asks again.' },
-        { t: "Remote Controls", d: 'Left/Right seek (default 10s, customizable), OK play/pause, Up/Down menu, <b>CC</b> for Arabic/external .srt subs.' },
-        { t: "OTA Update &amp; Save APK", d: 'Tap <b>Update Now</b> or <b>Save APK</b> — it saves to <span class="code-pill">Downloads/AKShare/</span> and opens the folder automatically.' }
+    {
+      id: 'tv', labelEn: 'Android TV', labelAr: 'Android TV',
+      visual: '<svg viewBox="0 0 540 340" xmlns="http://www.w3.org/2000/svg"><rect width="540" height="340" fill="#050912"/><rect x="44" y="34" width="452" height="254" rx="16" fill="#0D1526" stroke="#22D3EE" stroke-width="2"/><text x="270" y="78" text-anchor="middle" fill="#22D3EE" font-size="16" font-weight="800">AK Share TV · Remote Ready</text><rect x="78" y="102" width="120" height="106" rx="12" fill="#0891B2" stroke="#fff" stroke-width="2"/><text x="138" y="150" text-anchor="middle" font-size="28">📺</text><text x="138" y="182" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">Live TV</text><rect x="210" y="102" width="120" height="106" rx="12" fill="#4F46E5"/><text x="270" y="150" text-anchor="middle" font-size="28">🎬</text><text x="270" y="182" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">Movies</text><rect x="342" y="102" width="120" height="106" rx="12" fill="#0F766E"/><text x="402" y="150" text-anchor="middle" font-size="28">🎞</text><text x="402" y="182" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">Series</text><text x="270" y="254" text-anchor="middle" fill="#94A3B8" font-size="12" font-weight="700">D-Pad Arrows · OK · Back · Live Audio Toggle</text><rect x="220" y="294" width="100" height="10" rx="5" fill="#26344E"/></svg>',
+      stepsEn: [
+        { t: 'Install once on TV', d: 'Download <span class="code-pill">AK Share TV 6.3.1.apk</span> via Downloader or USB and install it.' },
+        { t: 'Auto-Connect or IPTV', d: 'TV scans your Wi-Fi for PCs automatically — or switch to <b>IPTV Player</b> directly.' },
+        { t: 'Remote Controls', d: 'Use Arrows to move, <b>OK</b> to play/pause, <b>Up/Down</b> to zap live channels, <b>Back</b> to step back.' },
+        { t: 'OTA Update & Save APK', d: 'Tap <b>Update Now</b> or <b>Save APK</b> — saves straight to <span class="code-pill">Downloads/AKShare</span>.' }
       ],
-      steps_ar: [
-        { t: "التثبيت أول مرة على الشاشة", d: 'حمّل <span class="code-pill">AK Share TV 6.3.1.apk</span> بفلاشة أو من متصفح الشاشة وثبّته.' },
-        { t: "الموافقة الدائمة", d: 'اتصل بالـ IP (بورت <span class="code-pill">47921</span>) واضغط <b>Trust</b> من الكمبيوتر عشان يفتح تلقائي بعد كده.' },
-        { t: "التحكم بالريموت", d: 'الأسهم للتقديم (10 ثواني قابل للتعديل)، OK تشغيل/إيقاف، فوق/تحت القائمة، و<b>CC</b> للترجمات العربية و.srt.' },
-        { t: "التحديث الهوائي وحفظ APK", d: 'اضغط <b>Update Now</b> أو <b>Save APK</b> — بيحفظ في <span class="code-pill">Downloads/AKShare/</span> ويفتح الفولدر تلقائيًا.' }
+      stepsAr: [
+        { t: 'التثبيت أول مرة', d: 'حمّل <span class="code-pill">AK Share TV 6.3.1.apk</span> عبر USB أو برنامج Downloader وثبّته.' },
+        { t: 'اتصال تلقائي أو IPTV', d: 'الشاشة بتدور على الكمبيوتر تلقائيًا — أو افتح <b>IPTV Player</b> بدون كمبيوتر.' },
+        { t: 'التحكم بالريموت', d: 'الأسهم للتنقل، <b>OK</b> للتشغيل والإيقاف، <b>فوق/تحت</b> لتغيير القنوات، و <b>Back</b> للرجوع خطوة.' },
+        { t: 'تحديث هوائي وحفظ APK', d: 'اضغط <b>Update Now</b> أو <b>Save APK</b> — يتحفظ في <span class="code-pill">Downloads/AKShare</span>.' }
       ]
     },
-    samsung: {
-      label_en: "🟦 Samsung Tizen TV", label_ar: "🟦 شاشة سامسونج Tizen",
-      steps_en: [
-        { t: "Instant Method (Zero Install)", d: 'Open Samsung Internet Browser → go to <span class="code-pill">http://PC-IP:47921/tv</span> and bookmark it!' },
-        { t: "Enable Developer Mode (For .wgt App)", d: 'Open <b>Apps</b> on Samsung TV → press <span class="code-pill">1 2 3 4 5</span> on the remote → turn <b>ON</b> → enter PC IP → Restart TV.' },
-        { t: "Connect via Tizen Studio", d: 'Run <span class="code-pill">sdb connect TV-IP:26101</span> and check <span class="code-pill">sdb devices</span>.' },
-        { t: "Sign &amp; Install .wgt", d: 'Download <span class="code-pill">AK Share Samsung TV 6.3.1.wgt</span>, sign with your Samsung Certificate, and run <span class="code-pill">tizen install</span>.' }
+    {
+      id: 'tizen', labelEn: 'Samsung Tizen', labelAr: 'Samsung Tizen',
+      visual: '<img src="./assets/guide-samsung.jpg" alt="Samsung TV Developer Mode" />',
+      stepsEn: [
+        { t: 'Fastest Option (Zero Install)', d: 'Open Samsung TV Browser and go to <span class="code-pill">http://&lt;PC-IP&gt;:47921/tv</span>.' },
+        { t: 'Enable Developer Mode', d: 'Open <b>Apps</b> → press <span class="code-pill">1 2 3 4 5</span> → enable Developer Mode &amp; enter your PC IP.' },
+        { t: 'Sign &amp; Install .wgt', d: 'Download <span class="code-pill">AK Share Samsung TV 6.3.1.wgt</span> and sign it using Tizen Studio.' },
+        { t: 'Launch on TV', d: 'Open AK Share TV from Apps — full Samsung remote support &amp; IPTV included.' }
       ],
-      steps_ar: [
-        { t: "الطريقة السريعة (بدون تسطيب)", d: 'افتح متصفح سامسونج واكتب <span class="code-pill">http://PC-IP:47921/tv</span> واحفظه في المفضلة!' },
-        { t: "تفعيل Developer Mode (لتثبيت .wgt)", d: 'افتح <b>Apps</b> ← اضغط <span class="code-pill">1 2 3 4 5</span> بالريموت ← فعّل <b>ON</b> ← حط IP الكمبيوتر ← Restart.' },
-        { t: "الاتصال بـ Tizen Studio", d: 'اكتب <span class="code-pill">sdb connect TV-IP:26101</span> وتأكد من ظهور الشاشة بأمر <span class="code-pill">sdb devices</span>.' },
-        { t: "التوقيع والتثبيت", d: 'حمّل <span class="code-pill">AK Share Samsung TV 6.3.1.wgt</span> ووقّعه بشهادة سامسونج وثبّته بأمر <span class="code-pill">tizen install</span>.' }
+      stepsAr: [
+        { t: 'أسرع طريقة (بدون تثبيت)', d: 'افتح متصفح شاشة سامسونج وادخل على <span class="code-pill">http://&lt;PC-IP&gt;:47921/tv</span>.' },
+        { t: 'تفعيل Developer Mode', d: 'افتح <b>Apps</b> ← اكتب <span class="code-pill">1 2 3 4 5</span> ← فعّل الوضع وحط IP الكمبيوتر.' },
+        { t: 'التوقيع والتثبيت', d: 'حمّل <span class="code-pill">AK Share Samsung TV 6.3.1.wgt</span> ووقّعه ببرنامج Tizen Studio.' },
+        { t: 'التشغيل', d: 'افتح AK Share TV من قائمة التطبيقات بدعم كامل للريموت ومشغل IPTV.' }
       ]
     }
-  };
+  ];
 
-  const I18N = {
-    en: {
-      brandSub: "Local LAN Media & IPTV Tools",
-      navGuides: "Setup Guides", navDl: "Downloads",
-      pill: "● 100% Local LAN · Zero Internet Data",
-      heroTitle: 'Your Home Media, <span class="grad">Live Channels &amp; IPTV</span> Suite',
-      heroSub: "Stream movies, photos, subtitles, and live PC channels across Windows, Android phones, Android TVs, Samsung Smart TVs, and IPTV receivers — fast, private, and free on your local network.",
-      ctaDl: "⬇ Browse All Downloads", ctaGuide: "📖 Visual Setup Guides",
-      stApps: "Apps Included", stNet: "Internet Used", stCodec: "Direct & Live", stOta: "LAN Push Updates",
-      grpShareTitle: "AK Share — Local Streaming Suite",
-      grpShareSub: "Stream movies, photos, live channels & IPTV across PC, Smart TV, Samsung TV, and phone.",
-      grpDeskTitle: "Desktop Media Player",
-      grpDeskSub: "Dedicated Windows suite for 8K/H.265 video and audio playback.",
-      guideTitle: "Visual Setup & Installation Guides",
-      guideSub: "Step-by-step illustrated instructions for every device on your local Wi-Fi / LAN.",
-      footNote: "Built for local networks · Read-Only file sharing by design.",
-      dlBtn: "⬇ Download", langLabel: "العربية"
-    },
-    ar: {
-      brandSub: "حزمة البث والميديا والـ IPTV المحلية",
-      navGuides: "خطوات التثبيت", navDl: "التحميلات",
-      pill: "● شبكة محلية 100% · صفر استهلاك نت",
-      heroTitle: 'منظومة <span class="grad">الميديا والبث والـ IPTV</span> المنزلية',
-      heroSub: "شغّل الأفلام والصور والترجمات والقنوات المباشرة بين الكمبيوتر والموبايل والشاشات السمارت وسامسونج والريسيفر بسرعة وأمان على نفس الشبكة.",
-      ctaDl: "⬇ تصفح كل التحميلات", ctaGuide: "📖 خطوات التثبيت بالصور",
-      stApps: "تطبيقات متكاملة", stNet: "استهلاك إنترنت", stCodec: "مباشر + لايف", stOta: "تحديث هوائي LAN",
-      grpShareTitle: "حزمة AK Share — البث والمشاركة المحلية",
-      grpShareSub: "بث الأفلام والصور والقنوات المباشرة والـ IPTV بين الكمبيوتر والتلفزيون وسامسونج والموبايل.",
-      grpDeskTitle: "مشغل الميديا للكمبيوتر",
-      grpDeskSub: "أداة ويندوز مخصصة لتشغيل الفيديو والصوت بجودة تصل إلى 8K.",
-      guideTitle: "خطوات التشغيل والتثبيت بالصور",
-      guideSub: "شرح مصوّر ومرقّم لكل جهاز خطوة بخطوة على شبكة الواي فاي المحلية.",
-      footNote: "مصمم للشبكات المحلية · مشاركة ملفات للقراءة فقط.",
-      dlBtn: "⬇ تحميل", langLabel: "English"
-    }
-  };
+  var ACTIVE_GUIDE = 'pc';
 
-  let lang = 'en';
-  let activeGuide = 'pc';
-
-  function cardHtml(a, t) {
-    return `
-      <article class="card">
-        <div class="card-top">
-          <div class="app-icon">${a.icon}</div>
-          <div class="badges">
-            <span class="badge">v${a.version}</span>
-            <span class="badge badge-os">${a.os}</span>
-          </div>
-        </div>
-        <h3>${a.name}</h3>
-        <p>${lang === 'ar' ? a.desc_ar : a.desc_en}</p>
-        <ul class="feats">${(lang === 'ar' ? a.feats_ar : a.feats_en).map(f => `<li>${f}</li>`).join('')}</ul>
-        <div class="card-foot">
-          <span class="meta">${a.size}</span>
-          <a class="btn btn-primary btn-sm" href="${dlUrl(a.file)}" download>${t.dlBtn}</a>
-        </div>
-      </article>`;
-  }
-
-  function renderApps() {
-    const t = I18N[lang];
-    document.getElementById('shareGrid').innerHTML = ['host', 'tv', 'tizen', 'mobile'].map(id => APPS.find(a => a.id === id)).filter(Boolean).map(a => cardHtml(a, t)).join('');
-    document.getElementById('deskGrid').innerHTML = ['media'].map(id => APPS.find(a => a.id === id)).filter(Boolean).map(a => cardHtml(a, t)).join('');
+  function renderDownloads() {
+    var g = document.getElementById('dlGrid');
+    g.innerHTML = APPS.map(function (a) {
+      var url = './downloads/' + encodeURIComponent(a.file);
+      return '<div class="dl-card">' +
+        '<div class="dl-top"><span class="dl-ic">' + a.icon + '</span><span class="ver-pill">v' + a.version + '</span></div>' +
+        '<h3>' + (LANG === 'ar' ? a.titleAr : a.titleEn) + '</h3>' +
+        '<div class="dl-meta">' + a.os + ' · ' + a.size + '</div>' +
+        '<p class="dl-desc">' + (LANG === 'ar' ? a.descAr : a.descEn) + '</p>' +
+        '<a class="btn btn-primary" href="' + url + '" download>' + (LANG === 'ar' ? '⬇ تحميل' : '⬇ Download') + '</a>' +
+      '</div>';
+    }).join('');
   }
 
   function renderGuides() {
-    const keys = ['pc', 'android', 'tv', 'samsung'];
-    document.getElementById('guideTabs').innerHTML = keys.map(k => {
-      const g = GUIDES[k];
-      return `<button class="g-tab ${activeGuide === k ? 'active' : ''}" onclick="setGuide('${k}')">${lang === 'ar' ? g.label_ar : g.label_en}</button>`;
+    var tabs = document.getElementById('guideTabs');
+    var panels = document.getElementById('guidePanels');
+    tabs.innerHTML = GUIDES.map(function (g) {
+      return '<button class="gtab' + (g.id === ACTIVE_GUIDE ? ' active' : '') + '" onclick="pickGuide(\'' + g.id + '\')">' + (LANG === 'ar' ? g.labelAr : g.labelEn) + '</button>';
     }).join('');
-    document.getElementById('guideVisual').innerHTML = GUIDE_SVGS[activeGuide] || '';
-    const steps = lang === 'ar' ? GUIDES[activeGuide].steps_ar : GUIDES[activeGuide].steps_en;
-    document.getElementById('guideSteps').innerHTML = steps.map((s, i) => `
-      <div class="step-card">
-        <div class="step-badge">${i + 1}</div>
-        <div><h4>${s.t}</h4><p>${s.d}</p></div>
-      </div>`).join('');
+    panels.innerHTML = GUIDES.map(function (g) {
+      var steps = LANG === 'ar' ? g.stepsAr : g.stepsEn;
+      var sHtml = steps.map(function (s, i) {
+        return '<div class="step"><div class="step-num">' + (i + 1) + '</div><div><h4>' + s.t + '</h4><p>' + s.d + '</p></div></div>';
+      }).join('');
+      return '<div class="guide-panel' + (g.id === ACTIVE_GUIDE ? ' active' : '') + '">' +
+        '<div class="step-list">' + sHtml + '</div>' +
+        '<div class="guide-img">' + g.visual + '</div>' +
+      '</div>';
+    }).join('');
   }
 
-  function setGuide(k) { activeGuide = k; renderGuides(); }
+  function pickGuide(id) {
+    ACTIVE_GUIDE = id;
+    renderGuides();
+  }
 
   function applyLang() {
-    const t = I18N[lang];
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    document.body.classList.toggle('rtl', lang === 'ar');
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      const k = el.getAttribute('data-i18n');
-      if (t[k]) el.textContent = t[k];
-    });
-    document.querySelectorAll('[data-i18n-html]').forEach(el => {
-      const k = el.getAttribute('data-i18n-html');
-      if (t[k]) el.innerHTML = t[k];
-    });
-    document.getElementById('langBtn').textContent = t.langLabel;
-    renderApps();
+    document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.lang = LANG;
+    document.getElementById('langToggle').textContent = LANG === 'ar' ? 'English' : 'العربية';
+    var els = document.querySelectorAll('[data-en]');
+    for (var i = 0; i < els.length; i++) {
+      els[i].innerHTML = els[i].getAttribute(LANG === 'ar' ? 'data-ar' : 'data-en');
+    }
+    renderDownloads();
     renderGuides();
   }
 
   function toggleLang() {
-    lang = lang === 'en' ? 'ar' : 'en';
+    LANG = LANG === 'en' ? 'ar' : 'en';
     applyLang();
   }
 
