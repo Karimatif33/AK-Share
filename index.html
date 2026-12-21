@@ -169,7 +169,6 @@
       <p data-i18n="heroSub">Stream movies, photos, subtitles, and live PC channels across Windows, Android phones, Smart TVs, and IPTV receivers — fast, private, and free on your local network.</p>
       <div class="hero-btns">
         <a class="btn btn-primary" href="#downloads" data-i18n="ctaDl">⬇ Browse All Downloads</a>
-        <a class="btn" id="ghRepoBtn" href="#" target="_blank" rel="noopener">GitHub Releases</a>
       </div>
     </section>
 
@@ -183,11 +182,19 @@
     <section id="downloads">
       <div class="sec-head">
         <div>
-          <h2 data-i18n="dlTitle">All Releases</h2>
-          <p data-i18n="dlSub">Always download the latest signed installers and APKs from GitHub Releases.</p>
+          <h2 data-i18n="grpShareTitle">AK Share — Local Streaming Suite</h2>
+          <p data-i18n="grpShareSub">Stream movies, photos, live channels &amp; IPTV across PC, Smart TV, and phone.</p>
         </div>
       </div>
-      <div class="grid" id="appsGrid"></div>
+      <div class="grid" id="shareGrid"></div>
+
+      <div class="sec-head" style="margin-top:12px;">
+        <div>
+          <h2 data-i18n="grpDeskTitle">Desktop Capture &amp; Media Players</h2>
+          <p data-i18n="grpDeskSub">Dedicated Windows tools for USB capture cards and 8K/H.265 playback.</p>
+        </div>
+      </div>
+      <div class="grid" id="deskGrid"></div>
     </section>
 
     <section class="info-box">
@@ -286,7 +293,10 @@
       heroSub: "Stream movies, photos, subtitles, and live PC channels across Windows, Android phones, Smart TVs, and IPTV receivers — fast, private, and free on your local network.",
       ctaDl: "⬇ Browse All Downloads",
       stApps: "Apps Included", stNet: "Internet Used", stCodec: "Direct Playback", stOta: "LAN Auto-Updates",
-      dlTitle: "All Releases", dlSub: "Always download the latest signed installers and APKs.",
+      grpShareTitle: "AK Share — Local Streaming Suite",
+      grpShareSub: "Stream movies, photos, live channels & IPTV across PC, Smart TV, and phone.",
+      grpDeskTitle: "Desktop Capture & Media Players",
+      grpDeskSub: "Dedicated Windows tools for USB capture cards and 8K/H.265 playback.",
       howTitle: "How to Set Up AK Share in 3 Steps",
       s1t: "Install AK Share Host", s1d: "Run the Windows installer on your PC, add your movie/photo folders, and keep it running in the System Tray.",
       s2t: "Install Phone or TV App", s2d: "Install the APK once on your Android phone or Smart TV. It auto-discovers your PC on Wi-Fi with zero typing.",
@@ -302,7 +312,10 @@
       heroSub: "شغّل الأفلام والصور والترجمات والقنوات المباشرة بين الكمبيوتر والموبايل والشاشة السمارت والريسيفر بسرعة وأمان على نفس الشبكة.",
       ctaDl: "⬇ تصفح كل التحميلات",
       stApps: "تطبيقات متكاملة", stNet: "استهلاك إنترنت", stCodec: "تشغيل مباشر", stOta: "تحديث هوائي LAN",
-      dlTitle: "جميع الإصدارات", dlSub: "حمّل دائمًا أحدث النسخ الموقّعة للكمبيوتر والموبايل والشاشات.",
+      grpShareTitle: "حزمة AK Share — البث والمشاركة المحلية",
+      grpShareSub: "بث الأفلام والصور والقنوات المباشرة والـ IPTV بين الكمبيوتر والتلفزيون والموبايل.",
+      grpDeskTitle: "برامج الكابتشر وتشغيل الميديا للكمبيوتر",
+      grpDeskSub: "أدوات ويندوز منفصلة لكروت الالتقاط وتشغيل الفيديو حتى 8K.",
       howTitle: "تشغيل AK Share في 3 خطوات",
       s1t: "ثبّت AK Share Host", s1d: "شغّل ملف التثبيت على الكمبيوتر، ضيف فولدرات الأفلام والصور، وسيبه شغال جنب الساعة.",
       s2t: "ثبّت تطبيق الموبايل أو الشاشة", s2d: "ثبّت الـ APK مرة واحدة فقط، والتطبيق بيلقط الكمبيوتر تلقائيًا على الواي فاي.",
@@ -314,9 +327,8 @@
 
   let lang = 'en';
 
-  function renderApps() {
-    const t = I18N[lang];
-    document.getElementById('appsGrid').innerHTML = APPS.map(a => `
+  function cardHtml(a, t) {
+    return `
       <article class="card">
         <div class="card-top">
           <div class="app-icon">${a.icon}</div>
@@ -332,7 +344,15 @@
           <span class="meta">${a.size}</span>
           <a class="btn btn-primary btn-sm" href="${dlUrl(a.file)}" download>${t.dlBtn}</a>
         </div>
-      </article>`).join('');
+      </article>`;
+  }
+
+  function renderApps() {
+    const t = I18N[lang];
+    const shareIds = ['host', 'tv', 'mobile'];
+    const deskIds = ['capture', 'media'];
+    document.getElementById('shareGrid').innerHTML = shareIds.map(id => APPS.find(a => a.id === id)).filter(Boolean).map(a => cardHtml(a, t)).join('');
+    document.getElementById('deskGrid').innerHTML = deskIds.map(id => APPS.find(a => a.id === id)).filter(Boolean).map(a => cardHtml(a, t)).join('');
   }
 
   function applyLang() {
@@ -356,10 +376,6 @@
     lang = lang === 'en' ? 'ar' : 'en';
     applyLang();
   }
-
-  const ghBtn = document.getElementById('ghRepoBtn');
-  if (GITHUB_REPO) ghBtn.href = `https://github.com/${GITHUB_REPO}/releases`;
-  else ghBtn.style.display = 'none';
 
   applyLang();
 </script>
